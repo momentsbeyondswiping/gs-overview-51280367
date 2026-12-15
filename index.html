@@ -144,9 +144,110 @@ h2{font-size:18px;margin:18px 0 8px}
 .b-con{color:#7fc8c0;border-color:#7fc8c0}
 .cplugs{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px}.cplugs span{font-size:10px;border:1px solid #7fc8c0;border-radius:8px;padding:1px 6px;color:#7fc8c0}
 #n-mcp p{font-size:11px}
+
+/* v11 */
+:root{--brain:#ff9e7a}
+.toprow{display:flex;align-items:flex-start;gap:10px}.toprow>div{flex:1}
+.presb{flex:0 0 auto;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:13px;cursor:pointer;margin-top:4px}
+.presb.on{background:var(--hub);color:#06121c;border-color:var(--hub);font-weight:700}
+.player{position:sticky;top:0;z-index:40;display:flex;gap:8px;align-items:center;background:rgba(14,22,33,.94);padding:8px 0;margin:6px 0 4px;backdrop-filter:blur(4px)}
+.player .seg{margin:0;flex:1 1 auto}
+.player .seg button{min-height:44px}
+.nextb{flex:0 0 auto;min-width:112px;min-height:48px;border:0;border-radius:12px;background:var(--gv);color:#1a1530;font-size:15px;font-weight:700;cursor:pointer;padding:0 12px}
+.nextb:disabled{background:#232f3c;color:var(--mut);cursor:default}
+.nextb.ready{animation:nxt 1.2s infinite}
+@keyframes nxt{50%{box-shadow:0 0 0 4px rgba(179,157,219,.45)}}
+.nextb small{display:block;font-size:11px;font-weight:400}
+#map{scroll-margin-top:84px}
+.flmain{margin-top:16px}
+.band{position:relative;border-radius:14px;padding:8px 8px 10px;margin:6px 0}
+.bt{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:0 2px 8px;cursor:pointer;display:inline-block}
+.bt:after{content:" ⓘ";opacity:.6}
+.b-people{background:rgba(90,169,230,.08)}
+.b-people .bt{color:var(--hub)}
+.b-mac{border:2px solid #6b7d90;background:#121b24}
+.b-mac>.bt{color:#c9d4df}
+.vmb{border:1.5px solid rgba(179,157,219,.7);border-radius:12px;padding:8px 6px 10px;background:rgba(179,157,219,.06)}
+.vmb>.bt{color:var(--gv)}
+.b-cloud{background:rgba(76,175,130,.09)}
+.b-cloud>.bt{color:var(--sys)}
+.offtag{display:none;position:absolute;top:6px;right:8px;font-size:11px;font-weight:800;background:var(--red);color:#fff;border-radius:8px;padding:2px 8px;z-index:3}
+.band.off .offtag{display:block}
+.band.off .nd,.band.off .vmb{opacity:.28;filter:grayscale(1)}
+.band.off .nd.lit{opacity:.6}
+.map .row{margin-bottom:10px}
+.map .row:last-child{margin-bottom:0}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sysg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.map .nd{padding:12px 8px;min-height:64px}
+.sysg .nd,.quad .nd{min-height:58px;padding:10px 6px}
+.sysg .nd h3,.quad .nd h3{font-size:15px}
+.b-brain{color:var(--brain);border-color:var(--brain)}
+.net{position:relative;text-align:center;margin:6px 0;font-size:12px;color:var(--mut)}
+.net span{display:inline-block;border-left:2px dotted var(--line);border-right:2px dotted var(--line);padding:6px 10px;transition:all .3s}
+.net.cut span{border-color:var(--red);color:#fff;background:var(--red);border-radius:8px;font-weight:700}
+.bnote{font-size:11px;color:var(--mut);margin:8px 2px 0}
+.cplugs span.bad{border-color:var(--red);color:#ffb3ad;text-decoration:line-through}
+.gvrow .gs{font-size:11px;padding:6px 1px}
+.what{background:#2a1f2f;color:var(--txt);border:1px solid #6d4b6e}
+.ask{display:flex;gap:8px;margin-top:4px}
+.ask input{flex:1;min-width:0;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:16px;padding:0 12px}
+.ask button{flex:0 0 auto;min-width:72px;min-height:48px;border:0;border-radius:12px;background:var(--hub);color:#06121c;font-size:15px;font-weight:700;cursor:pointer}
+.ask button:disabled{opacity:.45}
+.askmsg{font-size:13px;color:var(--mut);margin:6px 2px 0;min-height:18px}
+.askmsg b{color:var(--txt)}
+.rq-s{font-size:12px;color:var(--sys);margin-left:6px}
+/* journey timeline */
+.jt{position:relative;padding-left:44px;margin-top:4px}
+.jt:before{content:"";position:absolute;left:17px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.jst{position:relative;margin-bottom:8px;background:var(--card2);border-left:3px solid var(--line);border-radius:0 10px 10px 0;padding:8px 10px;font-size:14px;animation:fade .3s}
+.jst.no{border-color:var(--red)}.jst.ok{border-color:var(--sys)}.jst.wait{border-color:var(--cl)}
+.ji{position:absolute;left:-44px;top:4px;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;border:2px solid var(--bg);background:#232f3c}
+.t-person .ji{background:var(--hub)}.t-brain .ji{background:var(--brain)}.t-gvrn .ji{background:var(--gv)}.t-appr .ji{background:var(--ap)}.t-con .ji{background:#7fc8c0}.t-sys .ji{background:var(--sys)}.t-rec .ji{background:var(--rec)}.t-cl .ji{background:var(--cl)}.t-al .ji{background:var(--red)}.t-chg .ji{background:#e0c27a}
+.jt .js.sum{margin-left:-44px}
+.jlegend{display:flex;flex-wrap:wrap;gap:6px;font-size:11px;color:var(--mut);margin:2px 0 8px}
+.jlegend span{display:inline-flex;align-items:center;gap:4px}
+.jlegend i{display:inline-block;width:10px;height:10px;border-radius:50%}
+/* pop-up */
+.pop{position:fixed;inset:0;z-index:100;background:rgba(5,9,14,.72);display:none;align-items:center;justify-content:center;padding:16px}
+.pop.on{display:flex;animation:fade .2s}
+.popc{position:relative;width:100%;max-width:420px;background:var(--card);border-radius:16px;padding:16px 16px 14px;border-top:5px solid var(--gv);box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.popc h3{margin:0 50px 10px 0;font-size:19px}
+.popc dl{margin:0}.popc dt{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-top:10px}.popc dd{margin:2px 0 0;font-size:15px}
+.popx{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:20px;cursor:pointer}
+/* presentation mode */
+body.present{font-size:18px}
+body.present .wrap{max-width:1500px;padding:16px 24px}
+body.present h1{font-size:28px}
+body.present .flmain{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
+body.present .flright{position:sticky;top:72px;max-height:calc(100vh - 80px);overflow:auto;padding-right:4px}
+body.present .flright .status{margin-top:0}
+body.present #reqlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+body.present #reqlist .rq{margin:0;font-size:16px}
+body.present .fctl .btns .btn{flex:1 1 15%}
+body.present .map .nd h3{font-size:18px}body.present .map .nd p{font-size:13px}
+body.present .sysg{grid-template-columns:repeat(3,1fr)}
+body.present .quad{grid-template-columns:repeat(4,1fr)}
+body.present .status{font-size:18px}
+body.present .jst{font-size:16px}
+body.present .gvrow .gs{font-size:13px}
+body.present .bt{font-size:13px}
+body.present .lbl{font-size:15px}
+
+/* orb v2: smooth curved tracks */
+.routes{z-index:1}
+.map .nd{z-index:2}
+.routes line{display:none}
+.routes path{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity .5s,stroke-width .5s}
+.routes path.cur{stroke-width:3.5;opacity:.95;filter:drop-shadow(0 0 4px currentColor)}
+.routes path.old{stroke-width:2;opacity:.2;filter:none}
+.spark{display:none}
+.orb{width:16px;height:16px;margin:-8px 0 0 -8px;border:2px solid rgba(255,255,255,.9);box-shadow:0 0 10px 3px rgba(150,210,255,.7)}
+.orb.no{box-shadow:0 0 10px 3px rgba(255,140,130,.7)}.orb.wait{box-shadow:0 0 10px 3px rgba(255,200,120,.7)}.orb.ok{box-shadow:0 0 10px 3px rgba(130,230,170,.7)}
+.orb.moving{transition:opacity .3s,background .4s,box-shadow .4s!important}
 </style></head><body><div class="wrap">
-<h1>Hub, GVRN and Cleric</h1>
-<div class="sub">How the three products work together. Tap anything.</div>
+<div class="toprow"><div><h1>Hub, GVRN and Cleric</h1>
+<div class="sub">How the three products work together. Tap anything.</div></div><button class="presb" id="presb" aria-pressed="false" title="Wide layout for a laptop or TV">🖥 Present</button></div>
 <div class="tabs">
 <button class="tab on" data-v="flow">See it work</button>
 <button class="tab" data-v="runs">How it runs</button>
@@ -160,14 +261,23 @@ h2{font-size:18px;margin:18px 0 8px}
 
 <!-- FLOW -->
 <div class="view on" id="v-flow">
+<div class="fctl">
 <div class="lbl">1. Pick who is asking</div>
 <div class="seg" id="roles">
 <button data-r="owner">Ed Gibbs · Owner</button><button data-r="manager">Connor Gibbs · Manager</button><button class="on" data-r="staff">Lucas Noto · Staff</button>
 </div>
 <div class="lbl">2. Tap one of their requests and watch where it goes</div>
 <div id="reqlist"></div>
+<div class="lbl" style="margin-top:10px">Or type your own question</div>
+<div class="ask"><input id="askin" type="text" placeholder="e.g. Show my hours this week" aria-label="Type your own question" autocomplete="off"><button id="askgo">Go</button></div>
+<div class="askmsg" id="askmsg">Plain words, no AI needed: it spots the system and the kind of action.</div>
+<div class="grp">What if…</div>
+<div class="btns">
+<button class="btn what" data-k="macoff">Mac mini switched off<small>what keeps working</small></button>
+<button class="btn what" data-k="netdown">Internet down<small>at the office</small></button>
+<button class="btn what" data-k="keyexp">A login key expires<small>one system's sign-in</small></button>
+</div>
 <div class="grp">Special cases</div>
-
 <div class="btns">
 <button class="btn k-break" data-k="sysfail">A system fails mid-call<small>to a real fix</small></button>
 <button class="btn k-break" data-k="logfail">Record book can't write<small>safety lock</small></button>
@@ -177,37 +287,67 @@ h2{font-size:18px;margin:18px 0 8px}
 <div class="btns">
 <button class="btn k-chg" data-k="change">Change a rule<small>through the change log</small></button>
 </div>
+</div>
 
+<div class="player" id="player">
+<div class="seg" id="mode"><button class="on" data-m="auto">▶ Auto</button><button data-m="step">⏯ Step</button></div>
+<button class="nextb" id="nextb" disabled>Next ▶<small id="nexts">pick a request</small></button>
+</div>
+
+<div class="flmain">
+<div class="flleft">
 <div class="map" id="map"><svg class="routes" id="routes"></svg><div class="orb" id="orb"></div>
 <div class="watch"><span class="eye">👁</span> Dotted line = what Cleric watches</div>
-<div class="zone"><span>People</span></div>
-<div class="row"><div class="nd b-hub" id="n-hub"><h3>Hub</h3><p>Staff dashboard</p></div><div class="nd b-hub" id="n-app"><h3>Own AI app</h3><p>Claude, Cursor…</p></div></div>
+<div class="band b-people" id="band-people"><div class="bt" data-p="people">📱 People · phones and laptops</div>
+<div class="row"><div class="nd b-hub" id="n-hub"><h3>Hub</h3><p>On staff phones</p></div><div class="nd b-hub" id="n-app"><h3>Own AI app</h3><p>Claude Code, Cursor…</p></div></div>
+</div>
 <div class="arrow" id="a1"><div class="dot"></div></div>
-<div class="zone"><span>The doorway</span></div>
-<div class="row">
+<div class="band b-mac" id="band-mac"><div class="bt" data-p="mac">🖥 Mac mini 2 · at Gib-San</div><span class="offtag">SWITCHED OFF</span>
+<div class="vmb" id="band-vm"><div class="bt" data-p="vm">📦 Secure virtual machine</div>
+<div class="row gvrow">
 <div class="nd b-gv" id="n-gvrn" style="flex:2.2"><h3>GVRN</h3><p>Six checks on every call</p>
 <div class="gsteps"><div class="gs" id="g1">1 Who</div><div class="gs" id="g2">2 Role</div><div class="gs" id="g3">3 Rule</div><div class="gs" id="g4">4 Approval</div><div class="gs" id="g5">5 Run</div><div class="gs" id="g6">6 Record</div></div></div>
-<div class="nd b-ap" id="n-appr" style="flex:1"><h3>Approvals page</h3><p>Owner or approver taps yes or no</p></div>
+<div class="nd b-ap" id="n-appr" style="flex:1"><h3>Approvals</h3><p>Owner or approver taps yes or no</p></div>
 </div>
 <div class="arrow" id="a2"><div class="dot"></div></div>
-<div class="zone"><span>Connectors (MCP servers) · on the Mac mini</span></div>
-<div class="row"><div class="nd b-con" id="n-mcp"><h3>🔌 Connectors</h3><p>One small translator per system. Holds that system's login key. Only GVRN may call it.</p><div class="cplugs"><span>Accounts</span><span>Pipedrive</span><span>ServiceTitan</span><span>Fleetio</span><span>Samsara</span><span>Microsoft 365</span></div></div></div>
-<div class="arrow" id="a3"><div class="dot"></div></div>
-<div class="zone"><span>Company systems · in the cloud, NOT on the Mac mini</span></div>
-<div class="row"><div class="nd b-sys" id="n-acc"><h3>Accounts</h3><p>Customers, sales, invoices</p></div><div class="nd b-sys" id="n-prj"><h3>Projects</h3><p>Jobs and schedules, e.g. ServiceTitan</p></div><div class="nd b-sys" id="n-mail"><h3>Mail / Files</h3><p>Microsoft 365: Outlook, SharePoint</p></div></div>
-<p class="sub" style="font-size:11px;margin:6px 2px 0">Also connected at Gib-San: Pipedrive (leads), Fleetio (vehicles), Samsara (truck GPS). They keep running at each maker even if the Mac mini is off.</p>
-<div class="zone"><span>Behind the scenes</span></div>
-<div class="row"><div class="nd b-rec" id="n-rec"><h3>📒 Record book</h3><p>Every call: who, tool, decision, time</p></div><div class="nd b-cl" id="n-cl"><h3>👁 Cleric</h3><p>Checks it all every 15 min</p></div></div>
-<div style="height:8px"></div>
-<div class="row"><div class="nd b-al" id="n-al"><h3>🔔 Alert</h3><p>One per problem, one owner</p></div><div class="nd b-chg" id="n-chg"><h3>🗂 Change log</h3><p>Every change, with backup and undo</p></div></div>
+<div class="row"><div class="nd b-con" id="n-mcp"><h3>🔌 Connectors (MCP)</h3><p>One small translator per system. Holds that system's login key. Only GVRN may call it.</p><div class="cplugs"><span id="chip-pd">Pipedrive</span><span id="chip-st">ServiceTitan</span><span id="chip-fl">Fleetio</span><span id="chip-sm">Samsara</span><span id="chip-m365">Microsoft 365</span><span id="chip-acct">Accounting</span></div></div></div>
+<div class="quad">
+<div class="nd b-rec" id="n-rec"><h3>📒 Record book</h3><p>Who, tool, decision, time</p></div>
+<div class="nd b-cl" id="n-cl"><h3>👁 Cleric</h3><p>Checks it all every 15 min</p></div>
+<div class="nd b-al" id="n-al"><h3>🔔 Alert</h3><p>One per problem, one owner</p></div>
+<div class="nd b-chg" id="n-chg"><h3>🗂 Change log</h3><p>Every change, with backup and undo</p></div>
+</div>
+</div>
+</div>
+<div class="net" id="a3"><span id="netl">⇅ secure internet connection</span></div>
+<div class="band b-cloud" id="band-cloud"><div class="bt" data-p="cloud">☁️ Cloud · NOT on the Mac mini</div>
+<div class="row"><div class="nd b-brain" id="n-claude"><h3>🧠 Claude</h3><p>The AI's brain, at Anthropic</p></div></div>
+<div class="sysg">
+<div class="nd b-sys" id="n-pd"><h3>Pipedrive</h3><p>Leads, sales</p></div>
+<div class="nd b-sys" id="n-st"><h3>ServiceTitan</h3><p>Jobs, scheduling, billing</p></div>
+<div class="nd b-sys" id="n-fl"><h3>Fleetio</h3><p>Vehicles</p></div>
+<div class="nd b-sys" id="n-sm"><h3>Samsara</h3><p>Truck GPS, time cards</p></div>
+<div class="nd b-sys" id="n-m365"><h3>Microsoft 365</h3><p>Outlook, SharePoint, Teams</p></div>
+<div class="nd b-sys" id="n-acct"><h3>Accounting</h3><p>Profit, bills, invoices</p></div>
+</div>
+<p class="bnote">Each system runs at its maker, so it keeps working even when the Mac mini is off.</p>
+</div>
+</div>
 </div>
 
-<div class="status" id="status">Pick a person, then tap one of their requests. Each box gets a number in the order the request reaches it.</div>
-<div class="card" id="jcard" style="display:none"><h3>The journey</h3><div id="trail" class="trail"></div><div id="jsteps"></div></div>
+<div class="flright">
+<div class="status" id="status">Pick a person, then tap one of their requests. Each box gets a number in the order the request reaches it. Tap any box to see what it is.</div>
+<div class="card" id="jcard" style="display:none"><h3>The journey</h3><div id="trail" class="trail"></div>
+<div class="jlegend"><span><i style="background:var(--hub)"></i>person</span><span><i style="background:var(--brain)"></i>Claude</span><span><i style="background:var(--gv)"></i>GVRN</span><span><i style="background:var(--ap)"></i>approval</span><span><i style="background:#7fc8c0"></i>connector</span><span><i style="background:var(--sys)"></i>system</span><span><i style="background:var(--rec)"></i>record</span><span><i style="background:var(--cl)"></i>Cleric</span><span><i style="background:var(--red)"></i>alert</span><span><i style="background:#e0c27a"></i>change</span></div>
+<div id="jsteps" class="jt"></div></div>
 
 <div class="card" style="border-left:4px solid var(--rec)"><h3>Two different logs</h3><p><b>Record book</b> (inside GVRN): one line for every call anyone's AI makes. It says who, which tool, the decision and the time, and never the content. If it cannot be written, nothing runs.<br><br><b>Change log</b> (our team's): one entry for every change to the system itself, like a new rule, an update or a fix. Each entry says what changed, who made it, who it affects, and holds the backup and the undo step.</p></div>
 <div class="ledger"><div class="hd"><span>📒 Record book (calls)</span><span id="lc">0 lines</span></div><div id="ledger"><div class="ln" style="color:var(--mut)">Empty. Run a request above.</div></div></div>
 <div class="ledger" style="border-color:#3d3320"><div class="hd"><span>🗂 Change log (changes)</span><span id="cc">0 entries</span></div><div id="clog"><div class="ln" style="color:var(--mut)">Empty. Only changes to the system go here, never everyday calls.</div></div></div>
+</div>
+</div>
+
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popt"><div class="popc" id="popc"><button class="popx" id="popx" aria-label="Close">✕</button><h3 id="popt"></h3><dl><dt>What it is</dt><dd id="popw"></dd><dt>Where it lives</dt><dd id="popl"></dd><dt>Who owns it</dt><dd id="popo"></dd></dl></div></div>
 </div>
 
 <!-- HOW IT RUNS -->
@@ -346,143 +486,216 @@ h2{font-size:18px;margin:18px 0 8px}
 var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
 $$('.tab').forEach(function(t){t.onclick=function(){$$('.tab').forEach(function(x){x.classList.remove('on')});$$('.view').forEach(function(x){x.classList.remove('on')});t.classList.add('on');$('#v-'+t.dataset.v).classList.add('on');if(t.dataset.v==='log')growBars()}});
 var ROLE='staff',NAMES={owner:'Ed',manager:'Connor',staff:'Lucas'};
-$$('#roles button').forEach(function(b){b.onclick=function(){$$('#roles button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');ROLE=b.dataset.r;drawLib();say('Showing <b>'+NAMES[ROLE]+'</b>\'s requests ('+ROLE+'). Tap one.')}});
-var LBL={hub:'Hub',app:'AI app',gvrn:'GVRN',appr:'Approvals',acc:'Accounts',prj:'Projects',mail:'Mail',mcp:'Connector',rec:'Record book',cl:'Cleric',al:'Alert',chg:'Change log'};
+$$('#roles button').forEach(function(b){b.onclick=function(){if(busy)return;$$('#roles button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');ROLE=b.dataset.r;drawLib();say('Showing <b>'+NAMES[ROLE]+'</b>\'s requests ('+ROLE+'). Tap one.')}});
+var SYSN={pd:'Pipedrive',st:'ServiceTitan',fl:'Fleetio',sm:'Samsara',m365:'Microsoft 365',acct:'Accounting'};
+var LBL={hub:'Hub',app:'AI app',claude:'Claude',gvrn:'GVRN',appr:'Approvals',mcp:'Connector',rec:'Record book',cl:'Cleric',al:'Alert',chg:'Change log'};for(var _k in SYSN)LBL[_k]=SYSN[_k];
+var TYPE={hub:'person',app:'person',claude:'brain',gvrn:'gvrn',appr:'appr',mcp:'con',rec:'rec',cl:'cl',al:'al',chg:'chg'};for(var _k in SYSN)TYPE[_k]='sys';
+var ICON={person:'📱',brain:'🧠',gvrn:'🛡',appr:'✋',con:'🔌',sys:'☁️',rec:'📒',cl:'👁',al:'🔔',chg:'🗂'};
 var busy=false,SPEED=1.3;function wait(ms){return new Promise(function(r){setTimeout(r,ms*SPEED)})}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function say(t){$('#status').innerHTML=t}
 function stamp(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2)}
-var n=0,first=true;function log(who,tool,kind,dec,cls){if(first){$('#ledger').innerHTML='';first=false}n++;var el=document.createElement('div');el.className='ln';el.innerHTML=stamp()+'  '+who+'  '+tool+'  '+kind+'  <span class="'+cls+'">'+dec+'</span>  '+(150+Math.floor(Math.random()*500))+'ms';$('#ledger').prepend(el);$('#lc').textContent=n+' lines'}
+var n=0,first=true;function log(who,tool,kind,dec,cls){if(first){$('#ledger').innerHTML='';first=false}n++;var el=document.createElement('div');el.className='ln';el.innerHTML=stamp()+'  '+esc(who)+'  '+esc(tool)+'  '+kind+'  <span class="'+cls+'">'+dec+'</span>  '+(150+Math.floor(Math.random()*500))+'ms';$('#ledger').prepend(el);$('#lc').textContent=n+' lines'}
 var cn=0,cfirst=true;function clog(t){if(cfirst){$('#clog').innerHTML='';cfirst=false}cn++;var el=document.createElement('div');el.className='ln';el.innerHTML='#'+(7000+cn)+'  '+t+'  <span class="ok-c">↩ backup + undo</span>';$('#clog').prepend(el);$('#cc').textContent=cn+' entries'}
-function resetMap(){orbAt=null;orbXY=null;var rs=$('#routes');if(rs)rs.innerHTML='';var ob=$('#orb');if(ob)ob.classList.remove('show','no','wait','ok');$$('.gs').forEach(function(g){g.className='gs'});$$('.nd').forEach(function(b){b.classList.remove('lit','bad','okd','wt','seen');var x=b.querySelector('.bdg');if(x)x.remove()});$$('.arrow').forEach(function(a){a.classList.remove('go')});$('#trail').innerHTML='';$('#jsteps').innerHTML='';$('#jcard').style.display='block'}
-var orbAt=null;
+function resetMap(){orbAt=null;orbXY=null;orbOpts=null;HOPS=[];var rs=$('#routes');if(rs)rs.innerHTML='';var ob=$('#orb');if(ob)ob.classList.remove('show','no','wait','ok');$$('.gs').forEach(function(g){g.className='gs'});$$('.nd').forEach(function(b){b.classList.remove('lit','bad','okd','wt','seen');var x=b.querySelector('.bdg');if(x)x.remove()});$$('.arrow').forEach(function(a){a.classList.remove('go')});
+$$('.band').forEach(function(b){b.classList.remove('off')});$('#a3').classList.remove('cut');$('#netl').textContent='⇅ secure internet connection';$$('.cplugs span').forEach(function(c){c.classList.remove('bad')});
+$('#trail').innerHTML='';$('#jsteps').innerHTML='';$('#jcard').style.display='block'}
+var orbAt=null,orbOpts=null,orbXY=null,HOPS=[];
 function orbPos(node,opts){var el=$('#n-'+node);if(node==='gvrn'&&opts&&opts.g){var ks=Object.keys(opts.g).filter(function(k){return opts.g[k]!=='skip'});if(ks.length)el=$('#g'+ks[ks.length-1])}var m=$('#map').getBoundingClientRect(),r=el.getBoundingClientRect();return [r.left-m.left+r.width/2,r.top-m.top+r.height/2]}
 var COL={no:'#e5534b',wait:'#f0a64a',ok:'#4caf82','':'#cfe8ff'};
-function route(a,b,state){var svg=$('#routes'),l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',a[0]);l.setAttribute('y1',a[1]);l.setAttribute('x2',b[0]);l.setAttribute('y2',b[1]);l.setAttribute('stroke',COL[state||'']);svg.appendChild(l)}
-var orbXY=null;
-async function moveOrb(node,state,opts){var o=$('#orb'),p=orbPos(node,opts);o.classList.remove('no','wait','ok');
-if(!orbAt){orbXY=p;o.style.transition='none';o.style.left=p[0]+'px';o.style.top=p[1]+'px';void o.offsetWidth;o.style.transition='';o.classList.add('show');orbAt=node;await wait(500);}
+function line(a,b,state){var svg=$('#routes'),l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',a[0]);l.setAttribute('y1',a[1]);l.setAttribute('x2',b[0]);l.setAttribute('y2',b[1]);l.setAttribute('stroke',COL[state||'']);svg.appendChild(l)}
+async function moveOrb(node,state,opts){var o=$('#orb'),p=orbPos(node,opts),fromN=orbAt,fromO=orbOpts;o.classList.remove('no','wait','ok');orbOpts=opts;
+if(!orbAt){orbXY=p;o.style.transition='none';o.style.left=p[0]+'px';o.style.top=p[1]+'px';void o.offsetWidth;o.style.transition='';o.classList.add('show');orbAt=node;keepInView(node);await wait(500);}
 else if(orbXY&&Math.abs(orbXY[0]-p[0])<2&&Math.abs(orbXY[1]-p[1])<2){o.classList.remove('pulse');void o.offsetWidth;o.classList.add('pulse');await wait(400)}
 else{var iv=setInterval(function(){var c=getComputedStyle(o),sp=document.createElement('div');sp.className='spark';sp.style.left=c.left;sp.style.top=c.top;$('#map').appendChild(sp);setTimeout(function(){sp.remove()},900)},45);
-route(orbXY,p,state);o.style.left=p[0]+'px';o.style.top=p[1]+'px';await new Promise(function(r){setTimeout(r,1150)});clearInterval(iv);orbAt=node;orbXY=p}
+HOPS.push([fromN,fromO,node,opts,state||'']);line(orbXY,p,state);o.style.left=p[0]+'px';o.style.top=p[1]+'px';keepInView(node);await wait(885);clearInterval(iv);orbAt=node;orbXY=p}
 if(state)o.classList.add(state==='no'?'no':state==='wait'?'wait':'ok')}
+/* keep the moving dot on screen when the map is taller than the screen */
+function keepInView(node){var r=$('#n-'+node).getBoundingClientRect(),top=$('#player').getBoundingClientRect().bottom+8;
+if(r.top<top||r.bottom>innerHeight-8)window.scrollBy({top:r.top+r.height/2-(top+innerHeight)/2,behavior:'smooth'})}
+/* the map changed size (presentation mode, phone turned): redraw the route lines and the dot on the new box positions */
+function reflow(){$('#routes').innerHTML='';HOPS.forEach(function(h){line(orbPos(h[0],h[1]),orbPos(h[2],h[3]),h[4])});
+if(!orbAt)return;var o=$('#orb'),p=orbPos(orbAt,orbOpts);o.style.transition='none';o.style.left=p[0]+'px';o.style.top=p[1]+'px';void o.offsetWidth;o.style.transition='';orbXY=p}
+/* phones fire resize when the address bar hides: only redraw when the width really changed */
+var lastW=innerWidth;window.addEventListener('resize',function(){if(innerWidth!==lastW){lastW=innerWidth;reflow()}});
+/* Auto / Step */
+var MODE='auto',nextRes=null;
+function waitNext(){return new Promise(function(r){nextRes=r;var b=$('#nextb');b.disabled=false;b.classList.add('ready');$('#nexts').textContent='after stop '+visit})}
+function doNext(){if(!nextRes)return;var r=nextRes;nextRes=null;var b=$('#nextb');b.disabled=true;b.classList.remove('ready');$('#nexts').textContent='moving…';r()}
+$('#nextb').onclick=doNext;
+$$('#mode button').forEach(function(b){b.onclick=function(){$$('#mode button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');MODE=b.dataset.m;
+if(MODE==='auto'){doNext();$('#nexts').textContent=busy?'auto':'step mode off'}else{$('#nexts').textContent=busy?'next stop':'pick a request'}}});
+$('#nexts').textContent='step mode off';
 var visit=0,lastNode=null;
-async function hop(node,text,state,opts){opts=opts||{};await moveOrb(node,state,opts);visit++;
+async function hop1(node,text,state,opts){opts=opts||{};await moveOrb(node,state,opts);visit++;
 if(lastNode&&lastNode!==node)$('#n-'+lastNode).classList.remove('lit');
 var el=$('#n-'+node);el.classList.add('lit','seen');if(state==='no')el.classList.add('bad');if(state==='ok')el.classList.add('okd');if(state==='wait')el.classList.add('wt');
 var b=el.querySelector('.bdg');if(!b){b=document.createElement('div');b.className='bdg';el.appendChild(b);b.textContent=visit}else{b.textContent+=','+visit}
+if(opts.also)opts.also.forEach(function(k){var e=$('#n-'+k);e.classList.add('seen','okd')});
 if(opts.g)for(var k in opts.g){$('#g'+k).className='gs '+opts.g[k]}
 if(opts.arrow){var a=$('#'+opts.arrow);a.classList.remove('go');void a.offsetWidth;a.classList.add('go')}
 say(text);
 var tl=$('#trail').lastElementChild;if(lastNode===node&&tl){tl.className='tr '+(state||'')}else{var t=document.createElement('span');t.className='tr '+(state||'');t.textContent=LBL[node];if($('#trail').children.length)$('#trail').insertAdjacentHTML('beforeend','<span class="tra">→</span>');$('#trail').appendChild(t)}
-var s=document.createElement('div');s.className='js '+(state||'');s.innerHTML='<b>'+visit+'. '+LBL[node]+'</b> '+text;$('#jsteps').appendChild(s);
+var ty=TYPE[node],s=document.createElement('div');s.className='jst t-'+ty+' '+(state||'');s.innerHTML='<span class="ji">'+(node==='app'?'💻':ICON[ty])+'</span><b>'+visit+'. '+LBL[node]+'</b> '+text;$('#jsteps').appendChild(s);
 if(opts.log)log.apply(null,opts.log);if(opts.chg)clog(opts.chg);
-lastNode=node;await wait(opts.ms||1500)}
+lastNode=node;if(MODE==='step')await waitNext();else await wait(opts.ms||1500)}
+/* every call to a company system goes through its connector, both ways (unless opts.direct: a person using the system's own app) */
+async function hop(node,text,state,opts){opts=opts||{};var SN=SYSN[node];
+if(SN&&!opts.direct&&lastNode!=='mcp'&&lastNode!==node){await hop1('mcp',opts.pre||('The <b>'+SN+' connector</b> (MCP server) on the Mac mini takes the call from GVRN, adds Gib-San\'s own login key for '+SN+', and turns it into the language '+SN+' understands. It goes out over the internet to '+SN+' in the cloud.'),'',{arrow:'a3',ms:2000})}
+await hop1(node,text,state,opts);
+if(SN&&!opts.direct){await hop1('mcp',state==='no'?'The connector passes the failure back to GVRN exactly as '+SN+' reported it. Nothing is guessed or retried silently.':'The connector turns the reply from '+SN+' back into plain data and hands it to GVRN. The login key never leaves the Mac mini.',state==='no'?'no':'ok',{ms:1600})}}
 function src(){return ROLE==='manager'?'app':'hub'}
+function q2(t){return /[.?!]$/.test(t)?t:t+'.'}
+async function brain(tool){await hop('claude','Claude, the AI\'s brain at Anthropic in the cloud, reads the question and picks the tool <b>'+esc(tool)+'</b>. It can only suggest the call. The call itself has to pass GVRN.','',{ms:1300})}
 async function checks(who,verb,kind,ans){
 await hop('gvrn','Step 1, <b>Who</b>: the key belongs to '+who+', and '+who+' is switched on.','',{g:{1:'on'},arrow:'a1',ms:1100});
 await hop('gvrn','Step 2, <b>Role</b>: a '+ROLE+' may use this app and tool.','',{g:{2:'on'},ms:1100});
-await hop('gvrn','Step 3, <b>Rule</b>: "'+verb+'" makes this a <b>'+kind+'</b> action. The rule says <b>'+ans+'</b>.',ans==='refuse'?'no':'',{g:{3:ans==='refuse'?'no':'on'},ms:1500})}
+await hop('gvrn','Step 3, <b>Rule</b>: "'+esc(verb)+'" makes this a <b>'+kind+'</b> action. The rule says <b>'+ans+'</b>.',ans==='refuse'?'no':'',{g:{3:ans==='refuse'?'no':'on'},ms:1500})}
+var WQ={owner:{q:"This month's profit",sys:'acct'},manager:{q:'New leads this week',sys:'pd'},staff:{q:'What jobs do I have today?',sys:'st'}};
+var ALLSYS=Object.keys(SYSN);
 var SC={
-read:async function(w){await hop(src(),w+' asks the AI: "Show me last month\'s sales."');await checks(w,'list','read','allow');
-await hop('gvrn','Step 4 is skipped because a read needs no yes. Step 5, <b>Run</b>.','',{g:{4:'skip',5:'on'},arrow:'a2',ms:900});
-await hop('acc','Accounts answers with the sales figures.','ok');
-await hop('rec','Step 6, <b>Record</b>: one line goes in the record book. The figures themselves are not written down.','ok',{g:{6:'on'},log:[w,'accounts.list_sales','read','ALLOWED','ok-c']});
-await hop(src(),'✅ The answer reaches '+w+'. Total time: about a second.','ok');return 'Allowed straight through. One line in the record book, nothing in the change log.'},
-yes:async function(w){if(ROLE==='owner')return genFlow({q:"Email the Smiths their quote",verb:'send',kind:'send',sys:'mail',tool:'mail.send_email',got:'The email goes to the Smiths.'});await hop(src(),w+' asks the AI: "Email the Smiths their quote."');await checks(w,'send','send','needs a yes');
-await hop('gvrn','Step 4, <b>Approval</b>: nothing is sent yet. The call is parked.','wait',{g:{4:'wait'},log:[w,'mail.send_email','send','WAITING','wt-c']});
-if(ROLE==='staff')await hop('appr','Lucas tries to approve her own request. <b>Refused</b>: staff can never approve, not even their own.','no');
-await hop('appr','Ed gets the request on the Approvals page, checks it and taps <b>yes</b>.','ok');
-await hop('gvrn','GVRN releases the parked call. The AI repeats exactly the same call, and it runs <b>once</b>.','',{g:{4:'on',5:'on'},arrow:'a2'});
-await hop('mail','The email goes to the Smiths.','ok');
-await hop('rec','Step 6, <b>Record</b>: the yes, who gave it, and the send are written down.','ok',{g:{6:'on'},log:[w,'mail.send_email','send','APPROVED by Ed, RAN','ok-c']});
-await hop(src(),'✅ '+w+' is told the email has gone.','ok');return 'It waited on the Approvals page until a person said yes, then ran once. It touched the record book twice: once WAITING, once APPROVED.'},
-no:async function(w){if(ROLE==='owner')return genFlow({q:"Refund $250 to this customer",verb:'refund',kind:'money',sys:'acc',tool:'accounts.refund_payment',got:'The $250 refund is made.'});await hop(src(),w+' asks the AI: "Refund $250 to this customer."');await checks(w,'refund','money','needs a yes');
-await hop('gvrn','Step 4, <b>Approval</b>: the refund is parked. No money moves.','wait',{g:{4:'wait'},log:[w,'accounts.refund_payment','money','WAITING','wt-c']});
-await hop('appr','Ed looks at it and taps <b>no</b>.','no');
-await hop('gvrn','The parked call is thrown away. Step 5 never happens, so Accounts is never touched.','no',{g:{4:'no',5:'skip'}});
-await hop('rec','The no is written down: who asked, who said no, and when.','ok',{g:{6:'on'},log:[w,'accounts.refund_payment','money','DECLINED by Ed','no-c']});
-await hop(src(),'⛔ '+w+' is told the refund was declined.','no');return 'No money moved. Accounts was never reached. The record book shows the request and the no.'},
-delete:async function(w){if(ROLE==='owner')return genFlow({q:"Delete this customer",verb:'delete',kind:'delete',sys:'acc',tool:'accounts.delete_customer',got:'The customer is deleted. The change can be undone from the backup.'});if(ROLE!=='staff'){await hop(src(),w+' asks the AI: "Delete this customer."');await checks(w,'delete','delete','needs a yes');
-await hop('gvrn','For a manager a delete needs a yes. Switch to Lucas to see it refused outright.','wait',{g:{4:'wait'},log:[w,'accounts.delete_customer','delete','WAITING','wt-c']});return 'For a manager a delete is not refused. It waits for a yes like a send or a refund does.'}
-await hop(src(),w+' asks the AI: "Delete this customer."');await checks(w,'delete','delete','refuse');
-await hop('rec','The refusal is written down. Nothing was run.','ok',{g:{6:'on'},log:[w,'accounts.delete_customer','delete','REFUSED','no-c']});
-await hop(src(),'⛔ '+w+' is told no. In real life he would not even see a delete tool, because refused tools are hidden.','no');return 'Stopped at step 3. No system was touched, and the refusal is in the record book.'},
-admin:async function(w){await hop(src(),w+' asks the AI: "Change the accounting system\'s settings."');await checks(w,'update settings','admin','refuse');
-await hop('rec','The refusal is written down.','ok',{g:{6:'on'},log:[w,'accounts.update_settings','admin','REFUSED','no-c']});
-await hop(src(),'⛔ Refused for everyone, even Ed. Admin is only opened on purpose, as a change that goes through the change log.','no');return 'Refused for everyone. Opening admin up would itself be a change, with its own change log entry.'},
+macoff:async function(w){var s=src(),x=WQ[ROLE],SN=SYSN[x.sys];
+await hop(s,'Mac mini 2 is <b>switched off</b>. '+w+' asks the AI: "'+q2(x.q)+'"');$('#band-mac').classList.add('off');
+await hop(s,'⛔ No answer. The Hub, GVRN, the connectors, the record book and Cleric all live on the Mac mini, so '+(s==='app'?'his own AI app can still chat, but it cannot reach any company system.':'every AI assistant pauses.'),'no');
+await hop(x.sys,'✅ '+SN+' is still running in the cloud. '+w+' can open the '+SN+' app or website and get the same answer by hand.','ok',{direct:true,also:ALLSYS});
+await hop('claude','✅ Claude at Anthropic is still up too. It simply has no way to reach Gib-San\'s systems while the Mac mini is off.','ok',{direct:true});
+await hop('cl','⛔ Cleric is on the same Mac mini, so it cannot raise an alert while the box is off. People notice because the assistants do not answer.','no');
+$('#band-mac').classList.remove('off');
+await hop('cl','The Mac mini is switched back on. Cleric\'s first sweep checks every part again and reports each one clean, dirty or could not check.','ok');
+await hop(s,'✅ The assistants answer again. Nothing in the company systems was lost, because none of it lived on the Mac mini.','ok');
+return '<b>Keeps working:</b> Pipedrive, ServiceTitan, Fleetio, Samsara, Microsoft 365, Accounting and Claude, all in the cloud. <b>Stops:</b> every AI assistant, approvals and the record book, until the Mac mini is back. Cleric is on the same box, so it cannot alert while it is off.'},
+netdown:async function(w){var s=src(),x=WQ[ROLE],SN=SYSN[x.sys];
+$('#a3').classList.add('cut');$('#netl').textContent='✂ internet down';
+await hop(s,'The office <b>internet is down</b>. '+w+' asks the AI: "'+q2(x.q)+'"');
+await hop('claude','⛔ The assistant cannot reach Claude at Anthropic, so it cannot even work out what to do. Nothing is half done.','no',{direct:true});
+await hop(s,'⛔ '+w+' is told the assistant is offline right now.','no');
+await hop('cl','Cleric is still running on the Mac mini. Its sweep marks every cloud link <b>COULD NOT CHECK</b>. It never calls them "fine".','wait');
+await hop('al','🔔 <b>One</b> alert, "office internet down", with one named owner. It is not repeated every 15 minutes.','wait');
+await hop(x.sys,'✅ '+SN+' itself is fine in the cloud. '+w+' can still use its app on a phone over mobile data.','ok',{direct:true,also:ALLSYS});
+$('#a3').classList.remove('cut');$('#netl').textContent='⇅ secure internet connection';
+await hop('cl','The line is back. Cleric\'s next sweep finds the links <b>CLEAN</b>, and the alert closes.','ok');
+return '<b>Keeps working:</b> every company system in the cloud, used directly in its own app over mobile data. <b>Stops:</b> the AI assistants, because they cannot reach Claude or the systems. Cleric keeps watching from the Mac mini and raises one alert.'},
+keyexp:async function(w){var s=src(),tool='sharepoint.search_files';
+await hop(s,w+' asks the AI: "Find the Smith pool drawings in SharePoint."');await brain(tool);
+await checks(w,'search','read','allow');
+await hop('gvrn','No yes is needed for a read. Step 5, <b>Run</b>.','',{g:{4:'skip',5:'on'},arrow:'a2',ms:1000});
+$('#chip-m365').classList.add('bad');
+await hop('m365','⛔ Microsoft 365 refuses the sign-in: the login key has <b>expired</b>.','no',{pre:'The <b>Microsoft 365 connector</b> adds its stored login key and sends the call out. That key has passed its expiry date.'});
+await hop('gvrn','GVRN passes the failure back honestly. Nothing is pretended.','no',{g:{5:'no'}});
+await hop('rec','The failed call is written down: sign-in expired.','ok',{g:{6:'on'},log:[w,tool,'read','FAILED, sign-in expired','no-c']});
+await hop(s,'⛔ '+w+' is told Microsoft 365 is not connected right now. Every other system still works through the assistant.','no');
+await hop('cl','Cleric\'s sweep marks the Microsoft 365 link <b>COULD NOT CHECK</b> (sign-in expired). It is never treated as "fine".','wait');
+await hop('al','🔔 <b>One</b> alert to its named owner: "Microsoft 365 sign-in expired, renew it".','wait');
+await hop('chg','A new sign-in key goes into the connector as a logged change: the old key removed, a backup and an undo step written down.','ok',{chg:'Microsoft 365 connector: sign-in key renewed'});
+$('#chip-m365').classList.remove('bad');
+await hop('cl','Cleric checks again and finds it <b>CLEAN</b>. The alert closes as fixed.','ok');
+return '<b>Keeps working:</b> Microsoft 365 itself, and every other system through the assistants. <b>Stops:</b> only assistant requests to Microsoft 365, until the key is renewed. Cleric flags it as could not check and one alert goes to its owner. People\'s own GVRN keys last 90 days and new links are made on day 80, so they do not expire by surprise.'},
 badkey:async function(w){await hop('app','Someone outside the company tries a made-up key.');
 await hop('gvrn','⛔ Step 1, <b>Who</b>: unknown key. GVRN refuses it at the door, and nothing else is even checked.','no',{g:{1:'no'},arrow:'a1'});
 await hop('rec','The attempt is written down: unknown key, refused.','ok',{log:['unknown','(any)','—','REFUSED, unknown key','no-c']});
 await hop('cl','Cleric\'s next sweep sees the refused attempt in the record book.','');
 await hop('al','If attempts like this keep coming, one alert goes to the owner. Repeats are not sent.','wait');return 'It never got past the door. It is recorded, and Cleric is the one who notices a pattern.'},
-logfail:async function(w){await hop(src(),w+' asks the AI: "Show me last month\'s sales."');
+logfail:async function(w){var tool='servicetitan.list_jobs';await hop(src(),w+' asks the AI: "What jobs are booked today?"');await brain(tool);
 await hop('gvrn','Steps 1 to 3 pass. Before running, GVRN checks that it can write the record book.','',{g:{1:'on',2:'on',3:'on'},arrow:'a1',ms:1300});
 await hop('rec','⛔ The record book cannot be written, because the disk is full.','no');
-await hop('gvrn','⛔ <b>Safety lock</b>: if a call cannot be recorded, it does not run. Accounts is never touched.','no',{g:{5:'no',6:'no'}});
+await hop('gvrn','⛔ <b>Safety lock</b>: if a call cannot be recorded, it does not run. ServiceTitan is never touched.','no',{g:{5:'no',6:'no'}});
 await hop(src(),w+' is told the system is not available right now.','no');
 await hop('cl','Cleric\'s sweep finds the record book <b>DIRTY</b>.','no');
 await hop('al','One alert goes to the owner of the box.','wait');
 await hop('chg','The fix, which is to free up space and stop it filling again, goes through the change log with a backup and an undo.','ok',{chg:'Record book disk: space freed, old logs moved, size limit set'});
 await hop('cl','Cleric checks again and finds it <b>CLEAN</b>. The alert closes as fixed.','ok');return 'Nothing ran while it could not be recorded. Cleric caught it, and the fix has its own change log entry.'},
-sysfail:async function(w){await hop(src(),w+' asks the AI: "Book the Smith job for Friday."');await checks(w,'create','write','allow');
-await hop('gvrn','Step 5, <b>Run</b>: the call goes to Projects.','',{g:{4:'skip',5:'on'},arrow:'a2',ms:1000});
-await hop('prj','⛔ Projects does not answer.','no');
+sysfail:async function(w){var tool='servicetitan.schedule_appointment';await hop(src(),w+' asks the AI: "Book the Smith job for Friday."');await brain(tool);await checks(w,'schedule','write','allow');
+await hop('gvrn','Step 5, <b>Run</b>: the call goes to ServiceTitan.','',{g:{4:'skip',5:'on'},arrow:'a2',ms:1000});
+await hop('st','⛔ ServiceTitan does not answer.','no');
 await hop('gvrn','GVRN passes the failure back honestly. Nothing is pretended.','no',{g:{5:'no'}});
-await hop('rec','The failure is written down.','ok',{g:{6:'on'},log:[w,'projects.create_job','write','FAILED, no answer','no-c']});
+await hop('rec','The failure is written down.','ok',{g:{6:'on'},log:[w,tool,'write','FAILED, no answer','no-c']});
 await hop(src(),w+' is told it did not go through, so nobody thinks the job is booked.','no');
-await hop('cl','Within 15 minutes Cleric\'s sweep finds Projects <b>DIRTY</b>.','no');
+await hop('cl','Within 15 minutes Cleric\'s sweep finds the ServiceTitan link <b>DIRTY</b>.','no');
 await hop('al','🔔 <b>One</b> alert, with one named owner. It is not repeated every 15 minutes.','wait');
-await hop('cl','🩹 <b>First aid</b>: Cleric restarts the Projects link, and it answers again. The alert is marked "cleared by first aid", <b>not</b> fixed.','wait');
-await hop('prj','Next day it drops out again. That is now a <b>pattern</b>, and another restart is not the answer.','no');
-await hop('chg','🔧 <b>The real fix</b>: the cause is found. A backup is taken and the undo is tested, then the change is made and logged.','ok',{chg:'Projects link: fixed the cause of repeated drop-outs'});
+await hop('cl','🩹 <b>First aid</b>: Cleric restarts the ServiceTitan connector, and it answers again. The alert is marked "cleared by first aid", <b>not</b> fixed.','wait');
+await hop('st','Next day it drops out again. That is now a <b>pattern</b>, and another restart is not the answer.','no');
+await hop('chg','🔧 <b>The real fix</b>: the cause is found. A backup is taken and the undo is tested, then the change is made and logged.','ok',{chg:'ServiceTitan connector: fixed the cause of repeated drop-outs'});
 await hop('cl','Cleric sets up a short-term watch to prove the fix holds, then removes the watch.','ok');
 await hop('al','✅ The alert closes as <b>fixed</b>, not just restarted.','ok');
-await hop('prj','Projects is clean. '+w+' can book the job.','ok');return 'One failed call went through the record book, Cleric, an alert, first aid and a real fix. Only the fix went in the change log.'},
-change:async function(w){await hop('hub','Ed asks: "Let staff email customers without needing my yes."');
+await hop('st','ServiceTitan answers cleanly again. '+w+' can book the job.','ok');return 'One failed call went through the record book, Cleric, an alert, first aid and a real fix. Only the fix went in the change log.'},
+change:async function(w){await hop('hub','Ed asks: "Let staff send Outlook emails to customers without needing my yes."');
 await hop('chg','Before anything is touched, the change log gets the entry: what will change, who it affects (all staff), the backup and the undo step.','',{chg:'GVRN rule: staff "send" changed from needs-a-yes to allow'});
 await hop('gvrn','The rule book is updated. A new rule can run in compare mode first: GVRN works out the new answer beside each call without acting on it.','');
 await hop('cl','Cleric checks that GVRN still answers and that its rules loaded: <b>CLEAN</b>.','ok');
-await hop('app','Lucas sends an email: allowed straight through now, with no wait.','ok');
-await hop('rec','The record book now shows staff sends as ALLOWED. If Ed changes her mind, the undo in the change log puts it back.','ok',{g:{1:'on',2:'on',3:'on',5:'on',6:'on'},log:['Lucas','mail.send_email','send','ALLOWED (new rule)','ok-c']});
+await hop('hub','Lucas emails a customer through Outlook: allowed straight through now, with no wait.','ok');
+await hop('rec','The record book now shows staff sends as ALLOWED. If Ed changes his mind, the undo in the change log puts it back.','ok',{g:{1:'on',2:'on',3:'on',5:'on',6:'on'},log:['Lucas','outlook.send_email','send','ALLOWED (new rule)','ok-c']});
 return 'Every change to the system goes through the change log first, so it can be undone. Cleric confirms the system is healthy afterwards.'}};
-async function run(k){if(busy)return;busy=true;$$('.btn[data-k]').forEach(function(b){b.disabled=true});visit=0;lastNode=null;resetMap();
-var sum=await SC[k](NAMES[ROLE]);if(lastNode)$('#n-'+lastNode).classList.remove('lit');
-$('#jsteps').insertAdjacentHTML('beforeend','<div class="js sum"><b>In short:</b> '+sum+'</div>');
-busy=false;$$('.btn[data-k]').forEach(function(b){b.disabled=false})}
+function setBusy(v){busy=v;$$('.btn[data-k],.rq,#askgo').forEach(function(b){b.disabled=v});if(!v){var nb=$('#nextb');nb.disabled=true;nb.classList.remove('ready');$('#nexts').textContent=MODE==='step'?'pick a request':'step mode off'}else if(MODE==='auto')$('#nexts').textContent='auto'}
+async function finish(sum){if(lastNode)$('#n-'+lastNode).classList.remove('lit');$('#jsteps').insertAdjacentHTML('beforeend','<div class="js sum"><b>In short:</b> '+sum+'</div>');setBusy(false)}
+async function run(k){if(busy)return;setBusy(true);visit=0;lastNode=null;resetMap();
+var sum=await SC[k](NAMES[ROLE]);await finish(sum)}
 $$('.btn[data-k]').forEach(function(b){b.onclick=function(){run(b.dataset.k);$('#map').scrollIntoView({behavior:'smooth'})}});
-var INFO={hub:'The staff dashboard. People chat with their AI team here.',app:'Claude, Cursor and similar apps. Each one connects with the person\'s own key.',gvrn:'The one doorway. It runs six checks on every call.',appr:'Where approvers say yes or no to parked calls.',rec:'One line per call. The content is never written. If it cannot be written, nothing runs.',cl:'It checks everything every 15 minutes and answers clean, dirty or could not check.',al:'One alert per problem, each with a named owner.',chg:'Every change to the system, with the backup and the undo step.'};
-$$('.nd').forEach(function(b){b.onclick=function(){if(busy)return;var k=b.id.slice(2);say('<b>'+(LBL[k]||'')+'</b>: '+(INFO[k]||'One of the company\'s systems. It is reached only through GVRN.'))}});
+/* Tap any box: pop-up card */
+var OURS='Our team installs and looks after it. Gib-San\'s owner decides the rules.';
+var VM='Inside the secure virtual machine on Mac mini 2, in the Gib-San office.';
+function sysInfo(what,maker){return [what,'In the cloud, run by '+maker+'. Not on the Mac mini.','Gib-San: its own account and its own data. The assistants reach it only through GVRN and its connector.']}
+var POP={hub:['Hub','The staff dashboard where people chat with their own AI assistant.','Opened on staff phones and laptops. The Hub itself runs on Mac mini 2 in the Gib-San office.','Gib-San\'s staff use it. '+OURS.split('.')[0]+'.'],
+app:['Own AI app','Claude Code, Cursor and similar apps that a person uses on their own laptop.','On the person\'s own device. It reaches GVRN with that person\'s own key, which lasts 90 days.','The person who uses it. GVRN decides what their key may do.'],
+claude:['Claude','The AI\'s brain. It reads the question and suggests which tool to call. It holds no login keys for Gib-San\'s systems.','In the cloud, at Anthropic.','Anthropic runs it. Gib-San uses it on the company\'s own plan.'],
+gvrn:['GVRN','The one doorway to the company\'s systems. Six checks on every call: who, role, rule, approval, run, record.',VM,OURS],
+appr:['Approvals page','Where an owner or approver taps yes or no on a call that GVRN has parked.','Part of GVRN, '+VM.charAt(0).toLowerCase()+VM.slice(1)+' Opened from a phone.','Ed and the named approvers. Staff can never approve, not even their own request.'],
+mcp:['Connectors (MCP servers)','One small translator per company system. Each holds that system\'s login key and turns a request into the system\'s own language. Only GVRN may call them.',VM+' The login keys never leave it.','Our team sets them up. The login keys belong to Gib-San\'s own accounts.'],
+rec:['Record book','One line per call: who, which tool, the decision and the time. Never the content. If it cannot be written, nothing runs.','Inside GVRN, '+VM.charAt(0).toLowerCase()+VM.slice(1),'Part of GVRN. Read with the owner on day 7 and day 14.'],
+cl:['Cleric','Checks everything every 15 minutes and answers clean, dirty or could not check. Does first aid, and proves a real fix holds.',VM,'Our team. Every alert it raises has one named owner.'],
+al:['Alert','One alert per problem, each with one named owner. Repeats are not sent.','Raised by Cleric on Mac mini 2 and sent to the owner of that problem.','The person named on that alert.'],
+chg:['Change log','Every change to the system itself, like a new rule, an update or a fix, with the backup and the undo step.','Shown here next to GVRN because every change to the box is written down before it is made. Our team keeps the full log.','Our team writes it. Gib-San\'s owner can ask to see any entry.'],
+pd:['Pipedrive'].concat(sysInfo('Leads and sales.','Pipedrive')),
+st:['ServiceTitan'].concat(sysInfo('Jobs, scheduling and billing.','ServiceTitan')),
+fl:['Fleetio'].concat(sysInfo('Vehicles and their maintenance.','Fleetio')),
+sm:['Samsara'].concat(sysInfo('Truck GPS, also used for time cards.','Samsara')),
+m365:['Microsoft 365'].concat(sysInfo('Outlook mail, SharePoint files and Teams.','Microsoft')),
+acct:['Accounting'].concat(sysInfo('The company\'s books: profit, bills and invoices.','the accounting provider')),
+people:['People','Staff phones with the Hub, and each person\'s own AI apps on their laptops.','Wherever the person is. They reach the Mac mini over the office network.','Each person. Everyone has their own key, tied to their own email.'],
+mac:['Mac mini 2','The one computer we install. It is the go-between and owns no company data.','In the Gib-San office.','Gib-San owns the machine. Our team installs and looks after what runs on it.'],
+vm:['Secure virtual machine','A sealed box inside the Mac mini. GVRN, the approvals page, the connectors, the record book and Cleric run in here.','On Mac mini 2, in the Gib-San office.',OURS],
+cloud:['The cloud','Gib-San\'s company systems and the AI\'s brain. They were there before us and run on their own.','At each maker: Pipedrive, ServiceTitan, Fleetio, Samsara, Microsoft, the accounting provider and Anthropic.','Gib-San owns its accounts and data. Each maker runs its own system.']};
+var popFrom=null;
+function openPop(k){var p=POP[k];if(!p)return;$('#popt').textContent=p[0];$('#popw').textContent=p[1];$('#popl').textContent=p[2];$('#popo').textContent=p[3];
+var c=getComputedStyle($('#n-'+k)||$('#band-'+k)||document.body).borderTopColor;$('#popc').style.borderTopColor=($('#n-'+k)?c:'var(--gv)');popFrom=document.activeElement;$('#pop').classList.add('on');$('#popx').focus()}
+function closePop(){$('#pop').classList.remove('on');if(popFrom&&popFrom.focus)try{popFrom.focus()}catch(e){}}
+$('#popx').onclick=closePop;$('#pop').onclick=function(e){if(e.target.id==='pop')closePop()};document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop()});
+$$('#map .nd').forEach(function(b){b.setAttribute('tabindex','0');b.setAttribute('role','button');b.onclick=function(){openPop(b.id.slice(2))};b.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openPop(b.id.slice(2))}}});
+$$('#map .bt').forEach(function(b){b.onclick=function(e){e.stopPropagation();openPop(b.dataset.p)}});
 
 /* Request library by role */
 var LIB={
-owner:[{q:"Show me this month's profit",verb:'get',kind:'read',sys:'acc',tool:'accounts.get_profit',got:'Accounts sends back the profit figures.'},
-{q:"Pay the supplier's $1,800 invoice",verb:'pay',kind:'money',sys:'acc',tool:'accounts.pay_bill',ans:'yes',got:'The $1,800 payment is made.'},
-{q:"Email every customer our new prices",verb:'email',kind:'send',sys:'mail',tool:'mail.send_bulk',ans:'yes',got:'The email goes out to the customer list.'},
-{q:"Archive last year's finished projects",verb:'archive',kind:'delete',sys:'prj',tool:'projects.archive_projects',ans:'no',got:''},
-{q:"Change the accounting system's settings",verb:'update settings',kind:'admin',sys:'acc',tool:'accounts.update_settings',got:''}],
-manager:[{q:"Draft a quote for the Smith job",verb:'draft',kind:'draft',sys:'prj',tool:'projects.draft_quote',got:'Projects returns a draft quote. Nothing is sent to anyone.'},
-{q:"Schedule the crew for Friday",verb:'schedule',kind:'write',sys:'prj',tool:'projects.schedule_crew',got:'Friday\'s crew is booked in Projects.'},
-{q:"Text the customer that the crew is on the way",verb:'text',kind:'send',sys:'mail',tool:'mail.send_text',ans:'yes',got:'The text goes to the customer.'},
-{q:"Refund $250 to an unhappy customer",verb:'refund',kind:'money',sys:'acc',tool:'accounts.refund_payment',ans:'no',got:''},
-{q:"List all overdue invoices",verb:'list',kind:'read',sys:'acc',tool:'accounts.list_invoices',fail:true,got:''}],
-staff:[{q:"Look up a customer's phone number",verb:'search',kind:'read',sys:'acc',tool:'accounts.search_customers',got:'Accounts sends back the customer\'s number.'},
-{q:"Upload today's job photos",verb:'upload',kind:'write',sys:'mail',tool:'files.upload_photos',got:'The photos are saved in the job folder.'},
-{q:"Email the customer their quote",verb:'email',kind:'send',sys:'mail',tool:'mail.send_email',ans:'yes',got:'The email goes to the customer.'},
-{q:"Give a customer a $50 discount",verb:'charge',kind:'money',sys:'acc',tool:'accounts.apply_discount',ans:'no',got:''},
-{q:"Delete a duplicate customer",verb:'delete',kind:'delete',sys:'acc',tool:'accounts.delete_customer',got:''}]};
+owner:[{q:"This month's profit",verb:'get',kind:'read',sys:'acct',tool:'accounting.get_profit_report',got:'Accounting sends back this month\'s profit.'},
+{q:"Pay the supplier's $1,800 bill",verb:'pay',kind:'money',sys:'acct',tool:'accounting.pay_bill',ans:'yes',got:'The $1,800 payment is made in Accounting.'},
+{q:"Email every customer our new prices",verb:'email',kind:'send',sys:'m365',tool:'outlook.send_bulk_email',ans:'yes',got:'Outlook sends the email to the customer list.'},
+{q:"Archive last year's finished jobs in ServiceTitan",verb:'archive',kind:'delete',sys:'st',tool:'servicetitan.archive_jobs',ans:'no',got:'Last year\'s finished jobs are archived in ServiceTitan.'},
+{q:"Change the ServiceTitan account settings",verb:'update settings',kind:'admin',sys:'st',tool:'servicetitan.update_settings',got:''}],
+manager:[{q:"New leads this week",verb:'list',kind:'read',sys:'pd',tool:'pipedrive.list_leads',got:'Pipedrive sends back this week\'s new leads.'},
+{q:"Which trucks are due for service?",verb:'list',kind:'read',sys:'fl',tool:'fleetio.list_service_reminders',got:'Fleetio sends back the trucks that are due.'},
+{q:"Draft a quote for the Smith pool",verb:'draft',kind:'draft',sys:'st',tool:'servicetitan.draft_estimate',got:'ServiceTitan returns a draft estimate. Nothing is sent to anyone.'},
+{q:"Book the crew for Friday",verb:'schedule',kind:'write',sys:'st',tool:'servicetitan.schedule_appointment',got:'Friday\'s crew is booked in ServiceTitan.'},
+{q:"Post the Friday plan in Teams",verb:'post',kind:'send',sys:'m365',tool:'teams.post_message',ans:'yes',got:'The plan is posted in the crew\'s Teams channel.'},
+{q:"Refund $250 to an unhappy customer",verb:'refund',kind:'money',sys:'st',tool:'servicetitan.refund_payment',ans:'no',got:''},
+{q:"List all overdue invoices",verb:'list',kind:'read',sys:'acct',tool:'accounting.list_invoices',fail:true,got:''}],
+staff:[{q:"Show my hours this week",verb:'get',kind:'read',sys:'sm',tool:'samsara.get_timecards',got:'Samsara sends back Lucas\'s hours from his time cards.'},
+{q:"What jobs do I have today?",verb:'list',kind:'read',sys:'st',tool:'servicetitan.list_jobs',got:'ServiceTitan sends back today\'s jobs.'},
+{q:"Upload today's job photos to SharePoint",verb:'upload',kind:'write',sys:'m365',tool:'sharepoint.upload_files',got:'The photos are saved in the job\'s SharePoint folder.'},
+{q:"Email the customer their quote",verb:'email',kind:'send',sys:'m365',tool:'outlook.send_email',ans:'yes',got:'Outlook sends the email to the customer.'},
+{q:"Refund a customer $50 for a late visit",verb:'refund',kind:'money',sys:'st',tool:'servicetitan.refund_payment',ans:'no',got:''},
+{q:"Delete a duplicate lead in Pipedrive",verb:'delete',kind:'delete',sys:'pd',tool:'pipedrive.delete_lead',got:''}]};
 var OUT={own:['ok','Owner - always approved'],allow:['ok','Goes straight through'],yes:['wt','Needs a yes, approved'],no:['wt','Needs a yes, declined'],refuse:['no','Refused'],fail:['no','System fails']};
 function outcome(r){if(r.fail)return'fail';if(r.kind==='admin')return'refuse';if(r.kind==='delete'&&ROLE==='staff')return'refuse';if(ROLE==='owner'&&['send','money','delete'].indexOf(r.kind)>=0)return'own';if(['send','money','delete'].indexOf(r.kind)>=0)return r.ans||'yes';return'allow'}
-function drawLib(){$('#reqlist').innerHTML=LIB[ROLE].map(function(r,i){var o=OUT[outcome(r)];return '<button class="rq" data-i="'+i+'"><span class="rq-q">"'+r.q+'"</span><span class="rq-m"><span class="pill '+(o[0]==='ok'?'clean':o[0]==='wt'?'cnc':'dirty')+'">'+o[1]+'</span> <span class="rq-k">'+r.kind+'</span></span></button>'}).join('');
-$$('#reqlist .rq').forEach(function(b){b.onclick=function(){runReq(LIB[ROLE][+b.dataset.i]);$('#map').scrollIntoView({behavior:'smooth'})}})}
-async function genFlow(r){var w=NAMES[ROLE],s=src(),o=outcome(r),SN={acc:'Accounts',prj:'Projects',mail:'Mail / Files'}[r.sys];
-await hop(s,w+' ('+ROLE+') asks the AI: "'+r.q+'."');
+function drawLib(){$('#reqlist').innerHTML=LIB[ROLE].map(function(r,i){var o=OUT[outcome(r)];return '<button class="rq" data-i="'+i+'"><span class="rq-q">"'+r.q+'"</span><span class="rq-m"><span class="pill '+(o[0]==='ok'?'clean':o[0]==='wt'?'cnc':'dirty')+'">'+o[1]+'</span> <span class="rq-k">'+r.kind+'</span><span class="rq-s">via '+SYSN[r.sys]+'</span></span></button>'}).join('');
+$$('#reqlist .rq').forEach(function(b){b.disabled=busy;b.onclick=function(){runReq(LIB[ROLE][+b.dataset.i]);$('#map').scrollIntoView({behavior:'smooth'})}})}
+async function genFlow(r){var w=NAMES[ROLE],s=src(),o=outcome(r),SN=SYSN[r.sys];
+await hop(s,w+' ('+ROLE+') asks the AI: "'+esc(q2(r.q))+'"');
+await brain(r.tool);
 var ans=o==='refuse'?'refuse':o==='own'?'always approved for the owner':(o==='yes'||o==='no')?'needs a yes':'allow';
 await checks(w,r.verb,r.kind,ans);
 if(o==='refuse'){await hop('rec','The refusal is written down. '+SN+' was never touched.','ok',{g:{6:'on'},log:[w,r.tool,r.kind,'REFUSED','no-c']});
 await hop(s,'⛔ '+w+' is told no. '+(r.kind==='admin'?'Admin is refused for everyone. Opening it would be a change, logged in the change log.':'Staff may not delete. In real life Lucas would not even see this tool.'),'no');
 return 'Stopped at GVRN step 3. One line in the record book, no system touched.'}
 if(o==='yes'||o==='no'){await hop('gvrn','Step 4, <b>Approval</b>: the call is parked. Nothing has happened in '+SN+' yet.','wait',{g:{4:'wait'},log:[w,r.tool,r.kind,'WAITING','wt-c']});
-if(ROLE==='staff')await hop('appr','Lucas cannot approve it herself. Staff can never approve, not even their own request.','no');
+if(ROLE==='staff')await hop('appr','Lucas cannot approve it himself. Staff can never approve, not even their own request.','no');
 if(o==='no'){await hop('appr',(ROLE==='owner'?'A second approver':'Ed, the owner,')+' reviews it on the Approvals page and taps <b>no</b>.','no');
 await hop('gvrn','The parked call is thrown away. Step 5 never happens.','no',{g:{4:'no',5:'skip'}});
 await hop('rec','The no is written down: who asked, who said no, and when.','ok',{g:{6:'on'},log:[w,r.tool,r.kind,'DECLINED','no-c']});
@@ -495,18 +708,54 @@ if(o==='fail'){await hop(r.sys,'⛔ '+SN+' does not answer.','no');
 await hop('gvrn','GVRN passes the failure back honestly.','no',{g:{5:'no'}});
 await hop('rec','The failed call is written down.','ok',{g:{6:'on'},log:[w,r.tool,r.kind,'FAILED, no answer','no-c']});
 await hop(s,w+' is told it did not work, so nobody acts on a missing list.','no');
-await hop('cl','Within 15 minutes Cleric\'s sweep finds '+SN+' <b>DIRTY</b>.','no');
+await hop('cl','Within 15 minutes Cleric\'s sweep finds the '+SN+' link <b>DIRTY</b>.','no');
 await hop('al','🔔 One alert, with one named owner.','wait');
-await hop('cl','🩹 First aid: Cleric restarts the link. It works again, but it is marked "first aid", not fixed. If it happens again, the real fix goes through the change log.','wait');
+await hop('cl','🩹 First aid: Cleric restarts the '+SN+' connector. It works again, but it is marked "first aid", not fixed. If it happens again, the real fix goes through the change log.','wait');
 return 'A failed call goes back to the person honestly, and Cleric picks it up within 15 minutes.'}
 await hop(r.sys,r.got,'ok');
 await hop('rec','Step 6, <b>Record</b>: who, which tool, the decision and the time. Never the content.','ok',{g:{6:'on'},log:[w,r.tool,r.kind,o==='yes'?'APPROVED, RAN':o==='own'?'OWNER, ALWAYS APPROVED':'ALLOWED','ok-c']});
 await hop(s,'✅ '+w+' gets the answer.','ok');
 return o==='own'?'The owner is always approved: no wait, no Approvals page. It ran once, and the record book still shows who did it.':o==='yes'?'It waited for a person\'s yes, then ran once. The record book has two lines: WAITING and APPROVED.':'Straight through: one line in the record book, nothing in the change log.'}
-async function runReq(r){if(busy)return;busy=true;$$('.btn[data-k],.rq').forEach(function(b){b.disabled=true});visit=0;lastNode=null;resetMap();
-var sum=await genFlow(r);if(lastNode)$('#n-'+lastNode).classList.remove('lit');
-$('#jsteps').insertAdjacentHTML('beforeend','<div class="js sum"><b>In short:</b> '+sum+'</div>');busy=false;$$('.btn[data-k],.rq').forEach(function(b){b.disabled=false})}
+async function runReq(r){if(busy)return;setBusy(true);visit=0;lastNode=null;resetMap();
+var sum=await genFlow(r);await finish(sum)}
 drawLib();
+
+/* Type your own question: plain keyword matching, no AI call */
+var KW={sm:['samsara','hours','hour','timecard','timecards','time card','time cards','clock','clocked','gps','shift','shifts','location','mileage'],
+pd:['pipedrive','lead','leads','deal','deals','sales','pipeline','prospect','prospects','enquiry','enquiries'],
+fl:['fleetio','truck','trucks','vehicle','vehicles','van','vans','fleet','oil','maintenance','tire','tires','tyre','tyres','inspection','repair','repairs'],
+acct:['accounting','profit','profits','bill','bills','books','expense','expenses','revenue','cash','payroll','tax','taxes','invoice','invoices','supplier','suppliers'],
+m365:['microsoft','365','outlook','email','emails','mail','teams','sharepoint','file','files','photo','photos','drawing','drawings','document','documents','calendar','meeting'],
+st:['servicetitan','job','jobs','schedule','crew','crews','appointment','appointments','estimate','estimates','quote','quotes','work order','visit','visits','technician','book','booking','dispatch','customer','customers']};
+var KV={admin:['settings','setting','admin','permission','permissions','password','configure'],
+delete:['delete','remove','archive','cancel','erase','wipe'],
+money:['pay','charge','refund','buy','discount','purchase'],
+send:['send','text','post','reply','share','forward','notify','tell','message'],
+write:['create','add','update','upload','schedule','book','move','change','assign','save','log','edit','rename','reschedule','make'],
+draft:['draft','prepare','preview'],
+read:['show','list','find','get','what','which','who','when','how','search','look','check','export','view','see','where','count','report','my']};
+var KORDER=['admin','delete','money','send','write','draft','read'];
+var PFX={sm:'samsara',pd:'pipedrive',fl:'fleetio',acct:'accounting',st:'servicetitan'},NOUN={sm:'timecards',pd:'leads',fl:'vehicles',acct:'reports',m365:'files',st:'jobs'};
+function parseAsk(t){var low=' '+t.toLowerCase().replace(/[^a-z0-9$ ]+/g,' ').replace(/\s+/g,' ').trim()+' ',words=low.trim().split(' ');
+var best=null,bs=0,hits=[];for(var s in KW){var c=0;KW[s].forEach(function(k){if(low.indexOf(' '+k+' ')>=0){c++;hits.push(k)}});if(c>bs){bs=c;best=s}}
+if(!best)return null;
+var kind=null,vw=null;if(['email','text','message'].indexOf(words[0])>=0){kind='send';vw=words[0]}
+if(!kind)for(var i=0;i<KORDER.length;i++){var f=KV[KORDER[i]].filter(function(k){return low.indexOf(' '+k+' ')>=0});if(f.length){kind=KORDER[i];vw=f[0];break}}
+var guessed=false;if(!kind){kind='write';vw='(no verb)';guessed=true}
+var tv=kind==='read'?'list':kind==='draft'?'draft':kind==='send'?'send':kind==='admin'?'update_settings':vw;
+var pf=best==='m365'?(kind==='send'?'outlook':'sharepoint'):PFX[best],SN=SYSN[best];
+var tool=kind==='admin'?pf+'.update_settings':pf+'.'+tv+'_'+NOUN[best];
+var GOT={read:SN+' sends back the answer.',draft:SN+' returns a draft. Nothing is sent to anyone.',write:'The change is saved in '+SN+'.',send:'The message goes out through '+SN+'.',money:'The money change is made in '+SN+'.',delete:'The record is removed in '+SN+'.'};
+return {q:t.replace(/\s+/g,' ').trim(),verb:kind==='admin'?'update settings':guessed?'(no known verb)':vw,kind:kind,sys:best,tool:tool,ans:'yes',got:GOT[kind]||'',hits:hits,guessed:guessed}}
+var UNDERSTANDS='I could not tell which system that is for. I understand words like: <b>hours, time cards, GPS</b> (Samsara) · <b>jobs, crew, quote, book</b> (ServiceTitan) · <b>leads, deals, sales</b> (Pipedrive) · <b>trucks, vehicles, maintenance</b> (Fleetio) · <b>email, Teams, SharePoint, files, photos</b> (Microsoft 365) · <b>profit, bills, invoices</b> (Accounting). Action words: <b>show, list, find, draft, book, upload, email, post, pay, refund, delete, settings</b>.';
+function ask(){if(busy)return;var t=$('#askin').value.trim();if(!t){$('#askmsg').innerHTML='Type a question first, for example <b>show my hours</b>.';return}
+var r=parseAsk(t);if(!r){$('#askmsg').innerHTML=UNDERSTANDS;say(UNDERSTANDS);return}
+$('#askmsg').innerHTML='Understood as <b>'+SYSN[r.sys]+'</b> · <b>'+r.kind+'</b>'+(r.guessed?' (no action word it knows, so GVRN treats it as a write)':'')+'. Running it for '+NAMES[ROLE]+'.';
+runReq(r);$('#map').scrollIntoView({behavior:'smooth'})}
+$('#askgo').onclick=ask;$('#askin').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();ask()}};
+
+/* Presentation mode */
+$('#presb').onclick=function(){var on=document.body.classList.toggle('present');$('#presb').classList.toggle('on',on);$('#presb').setAttribute('aria-pressed',on);setTimeout(reflow,60)};
 
 /* How it runs: stages */
 var STK=15;$('#stacks').innerHTML=Array.from({length:STK},function(_,i){return '<div class="stk" id="k'+i+'">'+(i+1)+'</div>'}).join('');
@@ -560,18 +809,18 @@ return '<div class="chg '+c[1]+'"><div class="dt"><span>'+c[0]+' '+tag+'</span><
 $$('#lf button').forEach(function(b){b.onclick=function(){$$('#lf button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');drawLog(b.dataset.f)}});drawLog('all');
 
 /* Cleric */
-var CH=[['Hub dashboard answers','clean'],['GVRN doorway answers','clean'],['GVRN record book writable','clean'],['Accounts link','dirty'],['Projects link','clean'],['Mail link (sign-in expired)','cnc'],['Keys: days until renewal','clean']];
+var CH=[['Hub dashboard answers','clean'],['GVRN doorway answers','clean'],['GVRN record book writable','clean'],['Accounting link','dirty'],['ServiceTitan link','clean'],['Microsoft 365 link (sign-in expired)','cnc'],['Keys: days until renewal','clean']];
 function drawChecks(){$('#checks').innerHTML=CH.map(function(c,i){return '<div class="cl-row"><span class="nm">'+c[0]+'</span><span class="st idle" id="c'+i+'">waiting</span></div>'}).join('');$('#radar').style.width='0'}
 drawChecks();var cbusy=false,swept=false;
 async function sweep(){if(cbusy)return;cbusy=true;drawChecks();$('#alerts').innerHTML='';
 for(var i=0;i<CH.length;i++){$('#radar').style.width=((i+1)/CH.length*100)+'%';var e=$('#c'+i);e.textContent='checking…';await wait(450);e.className='st '+CH[i][1];e.textContent=CH[i][1]==='cnc'?'COULD NOT CHECK':CH[i][1].toUpperCase()}
-await wait(400);addA('','🔔 Alert: Accounts link is DIRTY','No answer. Owner: Ed. One alert only, with no repeats every 15 minutes.');await wait(1200);
-addA('','🔔 Alert: Mail link COULD NOT CHECK','Its sign-in has expired. This is not treated as "fine". Owner: Ed.');await wait(1400);
-addA('fa','🩹 First aid on Accounts','Restarted, and it answers again. Marked "cleared by first aid", not "fixed".');await wait(1400);
+await wait(400);addA('','🔔 Alert: Accounting link is DIRTY','No answer. Owner: Ed. One alert only, with no repeats every 15 minutes.');await wait(1200);
+addA('','🔔 Alert: Microsoft 365 link COULD NOT CHECK','Its sign-in has expired. This is not treated as "fine". Owner: Ed.');await wait(1400);
+addA('fa','🩹 First aid on the Accounting link','Restarted, and it answers again. Marked "cleared by first aid", not "fixed".');await wait(1400);
 addA('','📋 Summary: 7 checked','5 clean, 1 dirty, 1 could not check. 2 alerts, each with an owner.');swept=true;cbusy=false}
 function addA(c,t,b){var el=document.createElement('div');el.className='alert '+c;el.innerHTML='<b>'+t+'</b>'+b;$('#alerts').appendChild(el)}
 async function again(){if(cbusy)return;if(!swept){await sweep()}cbusy=true;await wait(300);
-addA('','🔁 Accounts link is DIRTY again','This is the second time, so it is now a <b>pattern</b>. Another restart is not the answer.');await wait(1500);
+addA('','🔁 Accounting link is DIRTY again','This is the second time, so it is now a <b>pattern</b>. Another restart is not the answer.');await wait(1500);
 addA('fx','🔧 Real fix required','A backup, a tested undo, and a case that proves the fix worked. Only then is the alert closed as fixed.');cbusy=false}
 $('#sweep').onclick=sweep;$('#again').onclick=again;
 
@@ -583,10 +832,39 @@ var RL=[['One client per task and per copy','Never carry another client\'s file,
 $('#rl').innerHTML=RL.map(function(s,i){return '<div class="ts" data-n="'+(i+1)+'"><h4>'+s[0]+'</h4><div class="more">'+s[1]+'</div></div>'}).join('');
 $$('#rl .ts').forEach(function(t){t.onclick=function(){t.classList.toggle('open')}});
 
-;(function(){var SYSN={acc:'Accounts',prj:'Projects',mail:'Mail / Files'};var _hop=hop;
-hop=async function(node,text,state,opts){
- if(SYSN[node]&&lastNode!=='mcp'&&lastNode!==node){await _hop('mcp','The <b>'+SYSN[node]+' connector</b> (MCP server) on the Mac mini takes the call from GVRN, adds Gib-San\'s own login key for '+SYSN[node]+', and turns the request into the language '+SYSN[node]+' understands. It sends it out over the internet to the system in the cloud.','',{arrow:'a3',ms:2200})}
- await _hop(node,text,state,opts);
- if(SYSN[node]){await _hop('mcp',state==='no'?'The connector passes the failure back to GVRN exactly as '+SYSN[node]+' reported it. Nothing is guessed or retried silently.':'The connector turns the reply from '+SYSN[node]+' back into plain data and hands it to GVRN. The login key never leaves the Mac mini.',state==='no'?'no':'ok',{ms:1800})}
-};})();
+
+/* orb v2: curved tracks that draw behind the dot; older tracks fade; repeats bend apart */
+(function(){
+var NS='http://www.w3.org/2000/svg',PAIRS={};
+function rectOf(node,opts){var el=$('#n-'+node);if(node==='gvrn'&&opts&&opts.g){var ks=Object.keys(opts.g).filter(function(k){return opts.g[k]!=='skip'});if(ks.length)el=$('#g'+ks[ks.length-1])}var m=$('#map').getBoundingClientRect(),r=el.getBoundingClientRect();return {cx:r.left-m.left+r.width/2,cy:r.top-m.top+r.height/2,hw:r.width/2+4,hh:r.height/2+4}}
+function edge(R,tx,ty){var dx=tx-R.cx,dy=ty-R.cy;if(!dx&&!dy)return [R.cx,R.cy];var t=Math.min(dx?R.hw/Math.abs(dx):1e9,dy?R.hh/Math.abs(dy):1e9);t=Math.min(t,.45);return [R.cx+dx*t,R.cy+dy*t]}
+function hits(a,b,skip){var m=$('#map').getBoundingClientRect(),bx=[].map.call($$('#map .nd'),function(el){var r=el.getBoundingClientRect();return [r.left-m.left,r.top-m.top,r.right-m.left,r.bottom-m.top]});
+for(var i=1;i<20;i++){var x=a.cx+(b.cx-a.cx)*i/20,y=a.cy+(b.cy-a.cy)*i/20;for(var j=0;j<bx.length;j++){var q=bx[j];if(x>q[0]-2&&x<q[2]+2&&y>q[1]-2&&y<q[3]+2){var inA=Math.abs(x-a.cx)<=a.hw&&Math.abs(y-a.cy)<=a.hh,inB=Math.abs(x-b.cx)<=b.hw&&Math.abs(y-b.cy)<=b.hh;if(!inA&&!inB)return true}}}return false}
+var LANE=0;
+function geom(a,b,key){var n=PAIRS[key]=(PAIRS[key]||0)+1;
+if(!hits(a,b)){var dx=b.cx-a.cx,dy=b.cy-a.cy,L=Math.hypot(dx,dy)||1,side=n<2?0:(n%2?1:-1)*Math.floor(n/2),bend=Math.min(40,L*.12+6)*side;
+var c=[(a.cx+b.cx)/2-dy/L*bend,(a.cy+b.cy)/2+dx/L*bend],s=edge(a,c[0],c[1]),e=edge(b,c[0],c[1]);
+return {full:'M'+a.cx+' '+a.cy+' Q'+c[0]+' '+c[1]+' '+b.cx+' '+b.cy,vis:'M'+s[0]+' '+s[1]+' Q'+c[0]+' '+c[1]+' '+e[0]+' '+e[1]}}
+/* blocked by other boxes: run down the side gutter like a subway line, rounded corners, one lane per trip */
+var W=$('#map').clientWidth,right=(a.cx+b.cx)/2>W/2,lane=(LANE++)%4,gx=right?W-7-lane*4:7+lane*4,sa=right?a.cx+a.hw-4:a.cx-a.hw+4,sb=right?b.cx+b.hw-4:b.cx-b.hw+4,
+r=Math.min(12,Math.abs(b.cy-a.cy)/2),dir=b.cy>a.cy?1:-1,h=right?-1:1;
+var body='L'+(gx+h*r)+' '+a.cy+' Q'+gx+' '+a.cy+' '+gx+' '+(a.cy+dir*r)+' L'+gx+' '+(b.cy-dir*r)+' Q'+gx+' '+b.cy+' '+(gx+h*r)+' '+b.cy;
+return {full:'M'+a.cx+' '+a.cy+' '+body+' L'+b.cx+' '+b.cy,vis:'M'+sa+' '+a.cy+' '+body+' L'+sb+' '+b.cy}}
+function mk(d,state,cls){var p=document.createElementNS(NS,'path');p.setAttribute('d',d);var col=COL[state||''];p.setAttribute('stroke',col);p.style.color=col;p.setAttribute('class',cls);$('#routes').appendChild(p);return p}
+function fadeOld(){[].forEach.call($$('#routes path.cur'),function(p){p.setAttribute('class','old')})}
+function pkey(a,b){return [a,b].sort().join('|')}
+moveOrb=async function(node,state,opts){var o=$('#orb'),fromN=orbAt,fromO=orbOpts,p=orbPos(node,opts);o.classList.remove('no','wait','ok');orbOpts=opts;
+if(!orbAt){orbXY=p;o.style.transition='none';o.style.left=p[0]+'px';o.style.top=p[1]+'px';void o.offsetWidth;o.style.transition='';o.classList.add('show');orbAt=node;keepInView(node);await wait(500)}
+else if(orbXY&&Math.abs(orbXY[0]-p[0])<2&&Math.abs(orbXY[1]-p[1])<2){o.classList.remove('pulse');void o.offsetWidth;o.classList.add('pulse');await wait(400)}
+else{var A=rectOf(fromN,fromO),B=rectOf(node,opts),k=pkey(fromN+(fromO&&fromO.g?'g':''),node);HOPS.push([fromN,fromO,node,opts,state||'',PAIRS[k]||0]);
+var g=geom(A,B,k);fadeOld();var vis=mk(g.vis,state,'cur'),full=document.createElementNS(NS,'path');full.setAttribute('d',g.full);
+var VL=vis.getTotalLength(),FL=full.getTotalLength();vis.style.strokeDasharray=VL;vis.style.strokeDashoffset=VL;
+o.classList.add('moving');keepInView(node);var dur=885*SPEED,t0=performance.now();
+await new Promise(function(res){function f(now){var t=Math.min(1,(now-t0)/dur),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,pt=full.getPointAtLength(FL*e);o.style.left=pt.x+'px';o.style.top=pt.y+'px';vis.style.strokeDashoffset=VL*(1-e);if(t<1)requestAnimationFrame(f);else res()}requestAnimationFrame(f)});
+vis.style.strokeDasharray='';vis.style.strokeDashoffset='';o.classList.remove('moving');orbAt=node;orbXY=p}
+if(state)o.classList.add(state==='no'?'no':state==='wait'?'wait':'ok')};
+reflow=function(){$('#routes').innerHTML='';PAIRS={};LANE=0;HOPS.forEach(function(h,i){var k=pkey(h[0]+(h[1]&&h[1].g?'g':''),h[2]);var g=geom(rectOf(h[0],h[1]),rectOf(h[2],h[3]),k);mk(g.vis,h[4],i===HOPS.length-1?'cur':'old')});
+if(!orbAt)return;var o=$('#orb'),p=orbPos(orbAt,orbOpts);o.style.transition='none';o.style.left=p[0]+'px';o.style.top=p[1]+'px';void o.offsetWidth;o.style.transition='';orbXY=p};
+var _reset=resetMap;resetMap=function(){PAIRS={};LANE=0;_reset.apply(this,arguments)};
+})();
 </script></body></html>
