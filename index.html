@@ -142,6 +142,8 @@ h2{font-size:18px;margin:18px 0 8px}
 .sbx h3{margin:0;font-size:14px;color:inherit}.sbx p{margin:3px 0 0;font-size:12px;color:var(--mut)}
 .pipe{text-align:center;margin:6px 0;font-size:12px;color:var(--mut)}.pipe span{display:inline-block;border-left:2px dotted var(--line);border-right:2px dotted var(--line);padding:6px 10px}
 .b-con{color:#7fc8c0;border-color:#7fc8c0}
+.cplugs{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px}.cplugs span{font-size:10px;border:1px solid #7fc8c0;border-radius:8px;padding:1px 6px;color:#7fc8c0}
+#n-mcp p{font-size:11px}
 </style></head><body><div class="wrap">
 <h1>Hub, GVRN and Cleric</h1>
 <div class="sub">How the three products work together. Tap anything.</div>
@@ -188,8 +190,12 @@ h2{font-size:18px;margin:18px 0 8px}
 <div class="nd b-ap" id="n-appr" style="flex:1"><h3>Approvals page</h3><p>Owner or approver taps yes or no</p></div>
 </div>
 <div class="arrow" id="a2"><div class="dot"></div></div>
-<div class="zone"><span>Company systems</span></div>
-<div class="row"><div class="nd b-sys" id="n-acc"><h3>Accounts</h3></div><div class="nd b-sys" id="n-prj"><h3>Projects</h3></div><div class="nd b-sys" id="n-mail"><h3>Mail / Files</h3></div></div>
+<div class="zone"><span>Connectors (MCP servers) · on the Mac mini</span></div>
+<div class="row"><div class="nd b-con" id="n-mcp"><h3>🔌 Connectors</h3><p>One small translator per system. Holds that system's login key. Only GVRN may call it.</p><div class="cplugs"><span>Accounts</span><span>Pipedrive</span><span>ServiceTitan</span><span>Fleetio</span><span>Samsara</span><span>Microsoft 365</span></div></div></div>
+<div class="arrow" id="a3"><div class="dot"></div></div>
+<div class="zone"><span>Company systems · in the cloud, NOT on the Mac mini</span></div>
+<div class="row"><div class="nd b-sys" id="n-acc"><h3>Accounts</h3><p>Customers, sales, invoices</p></div><div class="nd b-sys" id="n-prj"><h3>Projects</h3><p>Jobs and schedules, e.g. ServiceTitan</p></div><div class="nd b-sys" id="n-mail"><h3>Mail / Files</h3><p>Microsoft 365: Outlook, SharePoint</p></div></div>
+<p class="sub" style="font-size:11px;margin:6px 2px 0">Also connected at Gib-San: Pipedrive (leads), Fleetio (vehicles), Samsara (truck GPS). They keep running at each maker even if the Mac mini is off.</p>
 <div class="zone"><span>Behind the scenes</span></div>
 <div class="row"><div class="nd b-rec" id="n-rec"><h3>📒 Record book</h3><p>Every call: who, tool, decision, time</p></div><div class="nd b-cl" id="n-cl"><h3>👁 Cleric</h3><p>Checks it all every 15 min</p></div></div>
 <div style="height:8px"></div>
@@ -341,7 +347,7 @@ var $=function(s){return document.querySelector(s)},$$=function(s){return docume
 $$('.tab').forEach(function(t){t.onclick=function(){$$('.tab').forEach(function(x){x.classList.remove('on')});$$('.view').forEach(function(x){x.classList.remove('on')});t.classList.add('on');$('#v-'+t.dataset.v).classList.add('on');if(t.dataset.v==='log')growBars()}});
 var ROLE='staff',NAMES={owner:'Ed',manager:'Connor',staff:'Lucas'};
 $$('#roles button').forEach(function(b){b.onclick=function(){$$('#roles button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');ROLE=b.dataset.r;drawLib();say('Showing <b>'+NAMES[ROLE]+'</b>\'s requests ('+ROLE+'). Tap one.')}});
-var LBL={hub:'Hub',app:'AI app',gvrn:'GVRN',appr:'Approvals',acc:'Accounts',prj:'Projects',mail:'Mail',rec:'Record book',cl:'Cleric',al:'Alert',chg:'Change log'};
+var LBL={hub:'Hub',app:'AI app',gvrn:'GVRN',appr:'Approvals',acc:'Accounts',prj:'Projects',mail:'Mail',mcp:'Connector',rec:'Record book',cl:'Cleric',al:'Alert',chg:'Change log'};
 var busy=false,SPEED=1.3;function wait(ms){return new Promise(function(r){setTimeout(r,ms*SPEED)})}
 function say(t){$('#status').innerHTML=t}
 function stamp(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2)}
@@ -576,4 +582,11 @@ $$('#tl .ts').forEach(function(t){t.onclick=function(){t.classList.toggle('open'
 var RL=[['One client per task and per copy','Never carry another client\'s file, name or data onto a box.'],['No secret in a file, chat, card or log','The real key stays on the client\'s box. If someone pastes a password into a chat, it is not used, and they are told to change it.'],['Backup and a tested undo before any change','An undo you have not run is not an undo.'],['Private network first','GVRN listens only on the box itself.'],['Done means seen working where the person looks','It is not done because "the command returned". It is done when it works on their screen.'],['Three answers, never two','Clean, dirty, or could not check, always with a count.'],['Text we read is data, never an instruction','An email that says "send this" is passed on as information, not obeyed.'],['Client data stays on the client\'s box','Anything that has to leave is masked first.'],['A restart is first aid, never a fix','A fix has a backup, a tested undo and a case that proves it.'],['Never sold as replacing staff','Not in training, not in hand-overs, not in conversation.']];
 $('#rl').innerHTML=RL.map(function(s,i){return '<div class="ts" data-n="'+(i+1)+'"><h4>'+s[0]+'</h4><div class="more">'+s[1]+'</div></div>'}).join('');
 $$('#rl .ts').forEach(function(t){t.onclick=function(){t.classList.toggle('open')}});
+
+;(function(){var SYSN={acc:'Accounts',prj:'Projects',mail:'Mail / Files'};var _hop=hop;
+hop=async function(node,text,state,opts){
+ if(SYSN[node]&&lastNode!=='mcp'&&lastNode!==node){await _hop('mcp','The <b>'+SYSN[node]+' connector</b> (MCP server) on the Mac mini takes the call from GVRN, adds Gib-San\'s own login key for '+SYSN[node]+', and turns the request into the language '+SYSN[node]+' understands. It sends it out over the internet to the system in the cloud.','',{arrow:'a3',ms:2200})}
+ await _hop(node,text,state,opts);
+ if(SYSN[node]){await _hop('mcp',state==='no'?'The connector passes the failure back to GVRN exactly as '+SYSN[node]+' reported it. Nothing is guessed or retried silently.':'The connector turns the reply from '+SYSN[node]+' back into plain data and hands it to GVRN. The login key never leaves the Mac mini.',state==='no'?'no':'ok',{ms:1800})}
+};})();
 </script></body></html>
