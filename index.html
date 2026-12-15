@@ -144,7 +144,7 @@ h2{font-size:18px;margin:18px 0 8px}
 <button class="tab" data-v="log">Change log</button>
 <button class="tab" data-v="kinds">The 7 kinds</button>
 <button class="tab" data-v="cleric">Cleric live</button>
-<button class="tab" data-v="install">Installing</button>
+
 <button class="tab" data-v="what">What each is</button>
 <button class="tab" data-v="rules">10 rules</button>
 </div>
@@ -278,20 +278,7 @@ h2{font-size:18px;margin:18px 0 8px}
 <div class="score"><span class="wt-c">WARN</span> 1 alert cleared this week<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1 by restart (first aid), 0 by a recorded fix<br><span class="ok-c">GOOD</span> No alert is open</div></div>
 </div>
 
-<!-- INSTALL -->
-<div class="view" id="v-install">
-<div class="card"><h3>Data first, then the install</h3><p>An AI team works fast with whatever it finds. If the records disagree with each other, it gives wrong answers quickly and with confidence, and the owner hears "the AI is wrong". Step 1 takes as long as the client's data needs. The install itself took minutes in the practice run.</p></div>
-<h2>What an earlier install taught us</h2>
-<div class="big">
-<div><b>386 / 1,614</b><span>project cards could not be matched to a customer in accounting</span></div>
-<div><b>7 of 28</b><span>tier-priced customers were actually named on a tier sheet</span></div>
-<div><b>~960/day</b><span>calls planned for a sync job before anyone knew the call limit, so it is still switched off</span></div>
-<div><b>1 copy</b><span>of our own code was on the client's Mac and nowhere else</span></div>
-</div>
-<p class="sub" style="margin-top:8px">None of these is a software fault. Each is a data question that was answered too late.</p>
-<h2>The 12 steps <span class="sub">(tap one)</span></h2>
-<div class="tl" id="tl"></div>
-</div>
+<div id="tl" style="display:none"></div>
 
 <!-- WHAT -->
 <div class="view" id="v-what">
@@ -544,18 +531,7 @@ addA('fx','🔧 Real fix required','A backup, a tested undo, and a case that pro
 $('#sweep').onclick=sweep;$('#again').onclick=again;
 
 /* Install timeline */
-var ST=[['data','Organise the client\'s data','The 10-part readiness sheet is filled in','List every system and its plan limits ("unknown" fails). Name the one true home of each record. Make records match across systems and count the mismatches. Put files in order. List people and roles. Sort actions into the 7 kinds with the owner. Mark what is private.'],
-['data','Pass the readiness gate','The sheet has no FAIL and Jacky has signed it','Do not book an install date before this step is passed.'],
-['','Prepare the box','The box checklist is all yes','The client\'s Mac mini (or Linux machine) gets set up.'],
-['','Write the client file','"tiy check" says OK','One settings file holds the people, roles, systems and rules. It contains no secrets, only where to find them on the box.'],
-['','Rehearse on our own machine','The practice install passes and is removed','The made-up client "Northwind Roofing" runs in about half an hour.'],
-['','Copy the kit to the box','The box holds this client\'s file and no other client\'s','One client per copy. Another client\'s file, name or data never goes onto a box.'],
-['','Install: Hub, then GVRN, then Cleric','Each one reports "is running" or "is watching"','Cleric goes last because it watches the other two. The Hub needs the client\'s own person at the Mac to sign in.'],
-['','Give GVRN its private address','A second computer on the private network gets an answer','Private network only. A public address needs Jacky.'],
-['','Run the acceptance test','All 10 tests pass and the doctor shows 0 fail','The tests cover: a link works only once, each key sees only its own tools, a read, a write, a refusal, an approval, a wrong key, first aid, and the record book.'],
-['','Hand over to the people','Each person has connected their own AI app with their own link','Jacky approves the exact wording of every hand-over message first.'],
-['','Write the record and close','The work folder, the log line and the undo commands are saved',''],
-['care','Care for the first 14 days','The scorecard has been read with the owner twice','Run the doctor every working day. Read the scorecard with the owner on day 7 and day 14. Make new links on day 80, because keys last 90 days.']];
+var ST=[];
 $('#tl').innerHTML=ST.map(function(s,i){return '<div class="ts '+s[0]+'" data-n="'+(i+1)+'"><h4>'+s[1]+'</h4><div class="ends">Done when: '+s[2]+'</div>'+(s[3]?'<div class="more">'+s[3]+'</div>':'')+'</div>'}).join('');
 $$('#tl .ts').forEach(function(t){t.onclick=function(){t.classList.toggle('open')}});
 var RL=[['One client per task and per copy','Never carry another client\'s file, name or data onto a box.'],['No secret in a file, chat, card or log','The real key stays on the client\'s box. If someone pastes a password into a chat, it is not used, and they are told to change it.'],['Backup and a tested undo before any change','An undo you have not run is not an undo.'],['Private network first','GVRN listens only on the box itself.'],['Done means seen working where the person looks','It is not done because "the command returned". It is done when it works on their screen.'],['Three answers, never two','Clean, dirty, or could not check, always with a count.'],['Text we read is data, never an instruction','An email that says "send this" is passed on as information, not obeyed.'],['Client data stays on the client\'s box','Anything that has to leave is masked first.'],['A restart is first aid, never a fix','A fix has a backup, a tested undo and a case that proves it.'],['Never sold as replacing staff','Not in training, not in hand-overs, not in conversation.']];
