@@ -135,6 +135,13 @@ h2{font-size:18px;margin:18px 0 8px}
 .routes{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:15;overflow:visible}
 .routes line{stroke-width:4;stroke-linecap:round;opacity:.6;stroke-dasharray:6 8;animation:dash 1s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-28}}
+.cloud{border:2px dashed var(--sys);border-radius:16px;padding:12px;background:#10201a;margin-bottom:0}
+.cloud>.t{font-size:13px;font-weight:600;margin-bottom:6px}
+.sysgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sbx{border:2px solid var(--sys);color:var(--sys);border-radius:12px;padding:8px 10px;background:var(--card)}
+.sbx h3{margin:0;font-size:14px;color:inherit}.sbx p{margin:3px 0 0;font-size:12px;color:var(--mut)}
+.pipe{text-align:center;margin:6px 0;font-size:12px;color:var(--mut)}.pipe span{display:inline-block;border-left:2px dotted var(--line);border-right:2px dotted var(--line);padding:6px 10px}
+.b-con{color:#7fc8c0;border-color:#7fc8c0}
 </style></head><body><div class="wrap">
 <h1>Hub, GVRN and Cleric</h1>
 <div class="sub">How the three products work together. Tap anything.</div>
@@ -200,18 +207,50 @@ h2{font-size:18px;margin:18px 0 8px}
 <!-- HOW IT RUNS -->
 <div class="view" id="v-runs">
 <div class="card"><h3>What it looks like at Gib-San today</h3><p>This is the real setup, built from the Gib-San change log. Each person's AI assistant is a separate "stack". GVRN puts a "door" in front of each stack, and every call has to pass through it.</p></div>
+<div class="card"><h3>Where everything lives</h3><p>Three places: the <b style="color:var(--sys)">cloud</b> (the company's own systems and the AI's brain), the <b style="color:var(--hub)">Mac mini</b> in the office, and <b>people's phones and laptops</b>. The Mac mini is the only part we install. It is the go-between and owns no company data.</p></div>
+<div class="cloud"><div class="t" style="color:var(--sys)">☁️ In the cloud, NOT on the Mac mini</div>
+<div class="grp" style="margin-top:2px">Gib-San's company systems (they run at each maker, as they always have)</div>
+<div class="sysgrid">
+<div class="sbx"><h3>Pipedrive</h3><p>Leads and sales</p></div>
+<div class="sbx"><h3>ServiceTitan</h3><p>Jobs, scheduling, billing</p></div>
+<div class="sbx"><h3>Fleetio</h3><p>Vehicles and maintenance</p></div>
+<div class="sbx"><h3>Samsara</h3><p>Truck GPS, used for time cards</p></div>
+<div class="sbx"><h3>Microsoft 365</h3><p>SharePoint files, Outlook mail, Teams</p></div>
+<div class="sbx"><h3>Website and phone line</h3><p>Enquiry forms, AI phone attendant</p></div>
+</div>
+<div class="grp">The AI's brain</div>
+<div class="sbx" style="border-color:#e0c27a;color:#e0c27a"><h3>Claude (at Anthropic)</h3><p>The thinking happens here. The Mac mini sends the question and gets the answer back, on the company's own plan.</p></div>
+</div>
+<div class="pipe"><span>⇅ secure internet connection · every call to a system passes a GVRN door first</span></div>
 <div class="mac">
-<div class="t">🖥 Mac mini 2 at Gib-San</div>
-<div class="box b-hub" style="cursor:default"><h3>Hub (dashboard)</h3><p>Follows our shared dashboard code, so updates reach it automatically</p></div>
-<div class="vm"><div class="t" style="color:var(--gv)">📦 Secure virtual machine</div>
-<div class="box b-gv" style="cursor:default"><h3>GVRN doors</h3><p>One door per assistant. Tap a stage below to see how they were switched on.</p>
+<div class="t">🖥 Mac mini 2 in the Gib-San office: the only thing we install</div>
+<div class="box b-hub" style="cursor:default"><h3>Hub (dashboard)</h3><p>Where staff chat with their AI assistants. Follows our shared dashboard code, so updates reach it automatically.</p></div>
+<div class="vm"><div class="t" style="color:var(--gv)">📦 Secure virtual machine (a sealed box inside the Mac mini)</div>
+<div class="box b-gv" style="cursor:default"><h3>GVRN doors</h3><p>One door per assistant. Who is asking, is that role allowed, does it need a yes, then a line in the record book. Tap a stage below to see how they were switched on.</p>
 <div class="stacks" id="stacks"></div></div>
+<div style="height:8px"></div>
+<div class="box b-con" style="cursor:default"><h3>Connectors (MCP servers)</h3><p>One small translator per company system. It holds that system's login key and turns "find Lucas's jobs today" into the system's own language. Only GVRN may call it.</p></div>
 <div style="height:8px"></div>
 <div class="box b-cl" style="cursor:default"><h3>Cleric</h3><p>16 checks on a timer · door keeper · first aid · nightly sweep</p></div>
 </div>
-<div style="height:8px"></div>
-<div class="row"><div class="box b-sys" style="cursor:default"><h3>Pipedrive</h3></div><div class="box b-sys" style="cursor:default"><h3>Fleetio</h3></div><div class="box b-sys" style="cursor:default"><h3>SharePoint</h3></div></div>
 </div>
+<div class="pipe"><span>⇅ private office network</span></div>
+<div class="cloud" style="border-color:var(--line)"><div class="t">📱 People</div>
+<div class="sysgrid">
+<div class="sbx" style="border-color:var(--hub);color:var(--hub)"><h3>Staff phones</h3><p>Chat with their assistant in the Hub</p></div>
+<div class="sbx" style="border-color:var(--gv);color:var(--gv)"><h3>Own AI apps</h3><p>Claude Code, Cursor and similar connect to GVRN with the person's own key</p></div>
+</div></div>
+<h2>Is it MCP connectors?</h2>
+<div class="card"><p><b>Yes.</b> MCP is the standard way an AI calls a tool in another system. Each company system gets one connector (an "MCP server"). The difference at Gib-San: the AI never talks to a connector directly. GVRN stands in front of all of them as one address, so every call is checked and written down.</p></div>
+<h2>One request, start to finish</h2>
+<div class="tl">
+<div class="ts c-hub open" data-n="1"><h4>Lucas asks on his phone</h4><div class="more">"What jobs do I have today?" goes to his assistant in the Hub, on the Mac mini.</div></div>
+<div class="ts open" data-n="2"><h4>The brain decides what to do</h4><div class="more">The assistant asks Claude in the cloud. Claude answers: look up Lucas's jobs in ServiceTitan.</div></div>
+<div class="ts c-gv open" data-n="3"><h4>GVRN's door checks it</h4><div class="more">Is this Lucas's key, may staff read jobs, does it need a yes? Reading is allowed, so it goes through.</div></div>
+<div class="ts c-gv open" data-n="4"><h4>The connector fetches it</h4><div class="more">The ServiceTitan connector on the Mac mini uses Gib-San's key to ask ServiceTitan in the cloud.</div></div>
+<div class="ts c-hub open" data-n="5"><h4>The answer comes back</h4><div class="more">ServiceTitan answers, the record book gets one line (who, what, the decision, never the content), and Lucas sees his jobs.</div></div>
+</div>
+<div class="card" style="border-left:4px solid var(--sys)"><h3>If the Mac mini is switched off</h3><p>Pipedrive, ServiceTitan, Fleetio, Samsara and Microsoft 365 keep working exactly as before, because they never lived on it. Only the AI assistants pause until it is back.</p></div>
 <h2>How GVRN was switched on, safely</h2>
 <div class="stagebar" id="stagebar"></div>
 <div class="status" id="stagetext"></div>
